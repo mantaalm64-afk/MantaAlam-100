@@ -13,7 +13,8 @@ var SHOW_GOOGLE_LINK = true;
   var fb = document.querySelector("#reviews .fb-link");
   if (fb && GOOGLE_REVIEW_URL && SHOW_GOOGLE_LINK) {
     var GTXT = { en: "See on Google", de: "Auf Google ansehen", it: "Vedi su Google",
-                 pl: "Zobacz w Google", cs: "Zobrazit na Google" };
+                 pl: "Zobacz w Google", cs: "Zobrazit na Google",
+                 fr: "Voir sur Google", nl: "Bekijk op Google" };
     var gl = document.createElement("a");
     gl.className = "fb-link";
     gl.href = GOOGLE_REVIEW_URL;
@@ -33,7 +34,8 @@ var SHOW_GOOGLE_LINK = true;
   // Suggest the visitor's own language (never forces a redirect)
   var MSG = {
     en: "View this page in English", de: "Diese Seite auf Deutsch ansehen",
-    it: "Vedi questa pagina in italiano", pl: "Zobacz tę stronę po polsku", cs: "Zobrazit stránku v češtině"
+    it: "Vedi questa pagina in italiano", pl: "Zobacz tę stronę po polsku", cs: "Zobrazit stránku v češtině",
+    fr: "Voir cette page en français", nl: "Bekijk deze pagina in het Nederlands"
   };
   var page = document.documentElement.lang;
   var dismissed = false;
