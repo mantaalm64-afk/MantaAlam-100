@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mantaalam.site/sitemap.xml
+Sitemap: https://mantaalam.com/sitemap.xml
