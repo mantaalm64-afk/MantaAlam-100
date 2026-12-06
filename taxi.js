@@ -95,11 +95,11 @@
     '<div class="tb-w tb-seg" role="radiogroup">' +
       '<label><input type="radio" name="tbDir" value="a" checked><span>✈️ ' + esc(L.arr) + '<small>' + esc(L.arrS) + '</small></span></label>' +
       '<label><input type="radio" name="tbDir" value="d"><span>🏨 ' + esc(L.dep) + '<small>' + esc(L.depS) + '</small></span></label></div>' +
-    '<label class="tb-f"><span>' + esc(L.air) + '</span><select id="tbAir"><option value="r">' + esc(L.rmf) + '</option><option value="h">' + esc(L.hrg) + '</option></select></label>' +
-    '<div class="tb-f"><label for="tbPax">' + esc(L.pax) + '</label><div class="tb-px"><input id="tbPax" type="number" min="1" max="8" value="2" inputmode="numeric"><div class="tb-veh" id="tbVeh"></div></div></div>' +
     '<div class="tb-f tb-w tb-cb"><label for="tbHotel">' + esc(L.hotel) + ' <span class="tb-cnt">(' + H.length + esc(L.count) + ')</span></label>' +
       '<input id="tbHotel" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tbList" placeholder="' + esc(L.ph) + '">' +
       '<ul class="tb-list" id="tbList" role="listbox" hidden></ul></div>' +
+    '<label class="tb-f"><span>' + esc(L.air) + '</span><select id="tbAir"><option value="r">' + esc(L.rmf) + '</option><option value="h">' + esc(L.hrg) + '</option></select></label>' +
+    '<div class="tb-f"><label for="tbPax">' + esc(L.pax) + '</label><div class="tb-px"><input id="tbPax" type="number" min="1" max="8" value="2" inputmode="numeric"><div class="tb-veh" id="tbVeh"></div></div></div>' +
     '<label class="tb-f"><span>' + esc(L.date) + '</span><input id="tbDate" type="date"></label>' +
     '<label class="tb-f"><span id="tbTimeL">' + esc(L.tA) + '</span><input id="tbTime" type="time"></label>' +
     '<label class="tb-f"><span>' + esc(L.name) + '</span><input id="tbName" autocomplete="name" maxlength="60"></label>' +
@@ -112,6 +112,7 @@
   var form = $("tbForm"), air = $("tbAir"), pax = $("tbPax"), hin = $("tbHotel"), list = $("tbList"), veh = $("tbVeh"),
       price = $("tbPrice"), route = $("tbRoute"), dt = $("tbDate"), tl = $("tbTimeL"), err = $("tbErr");
   var chosen = null, active = -1, shown = [];
+  try { var qa = new URLSearchParams(location.search).get("air"); if (qa === "r" || qa === "h") air.value = qa; } catch (e) {}
   try { var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); dt.min = t.toISOString().slice(0, 10); } catch (e) {}
 
   function dir() { return form.querySelector('input[name="tbDir"]:checked').value; }
