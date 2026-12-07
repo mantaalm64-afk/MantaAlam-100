@@ -54,6 +54,14 @@
       ref: "Č.", sent: "Odesláno z mantaalam.com", loc: "cs-CZ", req: "Vyplňte prosím toto pole.", less: "Méně", plus: "Více" }
   };
   var L = T[document.documentElement.lang] || T.en;
+  var RV = {
+    en: { rt: "Check your details", rx: "If everything is right, send it to Meko on WhatsApp. He usually confirms within 2 hours.", rb: "Confirm and send on WhatsApp", st: "Almost done!", sx: "Tap send in WhatsApp. Meko usually confirms within 2 hours.", sb: "Open WhatsApp again", ed: "Edit details", lr: "Route", lg: "Guests", lv: "Vehicle" },
+    de: { rt: "Bitte prüfen Sie Ihre Angaben", rx: "Wenn alles stimmt, senden Sie es per WhatsApp an Meko. Er bestätigt meist innerhalb von 2 Stunden.", rb: "Bestätigen und per WhatsApp senden", st: "Fast geschafft!", sx: "Tippen Sie in WhatsApp auf Senden. Meko bestätigt meist innerhalb von 2 Stunden.", sb: "WhatsApp erneut öffnen", ed: "Angaben ändern", lr: "Strecke", lg: "Gäste", lv: "Fahrzeug" },
+    it: { rt: "Controlla i tuoi dati", rx: "Se è tutto giusto, invialo a Meko su WhatsApp. Di solito conferma entro 2 ore.", rb: "Conferma e invia su WhatsApp", st: "Quasi fatto!", sx: "Premi invio su WhatsApp. Meko di solito conferma entro 2 ore.", sb: "Riapri WhatsApp", ed: "Modifica i dati", lr: "Percorso", lg: "Ospiti", lv: "Veicolo" },
+    pl: { rt: "Sprawdź swoje dane", rx: "Jeśli wszystko się zgadza, wyślij to do Meko na WhatsApp. Zwykle potwierdza w ciągu 2 godzin.", rb: "Potwierdź i wyślij na WhatsApp", st: "Prawie gotowe!", sx: "Naciśnij wyślij w WhatsApp. Meko zwykle potwierdza w ciągu 2 godzin.", sb: "Otwórz WhatsApp ponownie", ed: "Zmień dane", lr: "Trasa", lg: "Goście", lv: "Pojazd" },
+    cs: { rt: "Zkontrolujte své údaje", rx: "Pokud je vše v pořádku, pošlete to Mekovi přes WhatsApp. Obvykle potvrdí do 2 hodin.", rb: "Potvrdit a odeslat přes WhatsApp", st: "Skoro hotovo!", sx: "V WhatsAppu klepněte na odeslat. Meko obvykle potvrdí do 2 hodin.", sb: "Znovu otevřít WhatsApp", ed: "Upravit údaje", lr: "Trasa", lg: "Hosté", lv: "Vozidlo" }
+  };
+  var V = RV[document.documentElement.lang] || RV.en;
   var box = document.getElementById("taxiBook");
   if (!box) return;
   var D = [[L.dPG, "pg"], [L.dAD, "ad"], [L.dHH, "hh"], [L.dMA, ""], ["El Quseir", ""], ["Makadi Bay", ""], ["Sahl Hasheesh", ""], ["El Gouna", ""], ["Berenice", ""], ["Hamata", ""]]
@@ -83,6 +91,12 @@
     ".tb-tot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin-top:4px;padding:14px 16px;background:#fff;border-radius:14px;border:1px solid #E2D9C8}" +
     ".tb-tot .tb-pl{font-size:.8rem;color:var(--muted,#56687A);font-weight:700}.tb-tot .tb-pv{display:block;font:700 2rem/1.05 var(--serif,Georgia);color:var(--navy,#0C2C42)}" +
     ".tb-tot .tb-rt{display:block;font-size:.8rem;color:var(--muted,#56687A)}.tb-tot .btn{flex:none}" +
+    ".tb-done{background:#fff;border:1px solid #E2D9C8;border-radius:16px;overflow:hidden}.tb-done[hidden]{display:none}.tb-dh{background:var(--navy,#0C2C42);color:#fff;padding:18px 20px;display:flex;gap:12px;align-items:flex-start}" +
+    ".tb-dh svg{width:28px;height:28px;flex:none;color:#4FD1C5;margin-top:2px}.tb-dh h3{color:#fff;margin:0 0 4px;font-size:1.25rem}.tb-dh p{margin:0;color:rgba(255,255,255,.85);font-size:.92rem}" +
+    ".tb-sum{margin:0;padding:4px 20px}.tb-sum div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #EFE7D8}.tb-sum div[hidden]{display:none}" +
+    ".tb-sum dt{color:var(--muted,#56687A);font-size:.9rem}.tb-sum dd{margin:0;font-weight:600;overflow-wrap:anywhere;white-space:pre-line}.tb-sum .tb-big dd{font-weight:700;color:var(--navy,#0C2C42)}" +
+    ".tb-ref{padding:8px 20px 0;margin:0;color:var(--muted,#56687A);font-size:.9rem}.tb-ref b{color:var(--navy,#0C2C42);letter-spacing:.05em}" +
+    ".tb-done .btn{display:flex;justify-content:center;margin:14px 20px 4px;width:calc(100% - 40px)}.tb-edit{display:block;background:none;border:0;color:var(--ocean,#14628C);text-decoration:underline;margin:0 auto 14px;padding:6px;font:500 .95rem var(--sans,system-ui);cursor:pointer}" +
     ".tb-err{color:#B42318;font-size:.85rem;font-weight:600;margin:8px 0 0}" +
     "@media(max-width:600px){.tb-tot{flex-direction:column;align-items:stretch}.tb-tot .btn{justify-content:center}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -120,7 +134,14 @@
       '<div><label class="tb-lab" for="tbTime" id="tbTimeL">' + esc(L.tA) + '</label><input class="tb-in" id="tbTime" type="time"></div></div>' +
     '<div class="tb-tot"><div><span class="tb-pl">' + esc(L.price) + '</span><span class="tb-pv" id="tbPrice">–</span><span class="tb-rt" id="tbRoute"></span></div>' +
     '<button class="btn btn-wa" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>' + esc(L.btn) + '</span></button></div>' +
-    '<p class="tb-err" id="tbErr" hidden></p></form>';
+    '<p class="tb-err" id="tbErr" hidden></p></form>' +
+    '<div class="tb-done" id="tbDone" hidden aria-live="polite"><div class="tb-dh"><svg aria-hidden="true"><use href="#i-check"/></svg><div><h3 id="tbDT">' + esc(V.rt) + '</h3><p id="tbDX">' + esc(V.rx) + '</p></div></div>' +
+    '<dl class="tb-sum"><div><dt>' + esc(V.lr) + '</dt><dd id="tbSR"></dd></div><div><dt>' + esc(L.date) + '</dt><dd id="tbSD"></dd></div>' +
+    '<div><dt id="tbSTL"></dt><dd id="tbST"></dd></div><div><dt>' + esc(V.lg) + '</dt><dd id="tbSG"></dd></div><div><dt>' + esc(V.lv) + '</dt><dd id="tbSV"></dd></div>' +
+    '<div class="tb-big"><dt>' + esc(L.prN) + '</dt><dd id="tbSP"></dd></div></dl>' +
+    '<p class="tb-ref">' + esc(L.ref) + ' <b id="tbSF"></b></p>' +
+    '<button type="button" class="btn btn-wa" id="tbSend"><svg aria-hidden="true"><use href="#i-wa"/></svg><span id="tbSB">' + esc(V.rb) + '</span></button>' +
+    '<button type="button" class="tb-edit" id="tbEdit">' + esc(V.ed) + '</button></div>';
 
   function $(id) { return document.getElementById(id); }
   var form = $("tbForm"), hin = $("tbHotel"), tin = $("tbTo"), veh = $("tbVeh"), sub = $("tbSub"),
@@ -248,13 +269,29 @@
     for (var i = 0; i < need.length; i++) if (!need[i].value.trim()) { err.textContent = L.req; err.hidden = false; need[i].focus(); return; }
     var arr = radio("tbDir") === "a", ht = hin.value.trim(), p = cost(chosen, dest);
     var ppl = L.mAd + ": " + N.tbAd + (N.tbKid ? " · " + L.mKid + ": " + N.tbKid : "") + (N.tbInf ? " · " + L.mInf + ": " + N.tbInf : "");
+    var rf = ref(dt.value);
     var m = L.hi + "\n\n🚕 *" + path(ht) + "*\n" +
       "📅 " + fmt(dt.value) + " · 🕐 " + tm.value + " (" + (arr ? L.tA : L.tD) + ")" +
       "\n👥 " + ppl + "\n🚗 " + vName() + (arr ? "\n✈️ " + L.fN + ": " : "") +
       "\n\n💶 *" + L.prN + ": " + (p ? eur(p) : L.ask) + "*" + (p ? " (" + unit() + ", " + L.pay + ")" : "") +
-      "\n\n" + L.ref + ": " + ref(dt.value) + "\n_" + L.sent + "_";
-    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+      "\n\n" + L.ref + ": " + rf + "\n_" + L.sent + "_";
+    url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+    $("tbSR").textContent = path(ht); $("tbSD").textContent = fmt(dt.value);
+    $("tbSTL").textContent = arr ? L.tA : L.tD; $("tbST").textContent = tm.value;
+    $("tbSG").textContent = ppl.split(" · ").join("\n"); $("tbSV").textContent = vName();
+    $("tbSP").textContent = p ? eur(p) + " · " + unit() + ", " + L.pay : L.ask; $("tbSF").textContent = rf;
+    $("tbDT").textContent = V.rt; $("tbDX").textContent = V.rx; $("tbSB").textContent = V.rb;
+    form.hidden = true; sub.hidden = true; done.hidden = false;
+    try { box.scrollIntoView({ block: "start" }); } catch (x) {}
+  });
+  var url = "", done = $("tbDone");
+  $("tbSend").addEventListener("click", function () {
     var w = window.open(url, "_blank"); if (w) { w.opener = null; } else { location.href = url; }
+    $("tbDT").textContent = V.st; $("tbDX").textContent = V.sx; $("tbSB").textContent = V.sb;
+  });
+  $("tbEdit").addEventListener("click", function () {
+    done.hidden = true; form.hidden = false; sub.hidden = false;
+    try { box.scrollIntoView({ block: "start" }); } catch (x) {}
   });
 
   update();
