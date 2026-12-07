@@ -89,9 +89,10 @@
     '<g fill="none" stroke="#fff" stroke-width="1.5"><circle class="mx-bu" cx="60" cy="130" r="4"/><circle class="mx-bu" cx="250" cy="134" r="3"/><circle class="mx-bu" cx="330" cy="128" r="5"/><circle class="mx-bu" cx="150" cy="132" r="3"/></g>' +
     manta + '</svg>';
 
-  var ov = null, lastFocus = null;
+  var ov = null, lastFocus = null, pending = null;
   function close() {
     if (!ov) return;
+    if (pending) { var next = pending; pending = null; location.href = next; }
     ov.classList.remove("on");
     var o = ov; ov = null;
     setTimeout(function () { o.remove(); }, 250);
@@ -100,9 +101,9 @@
   }
   function onKey(e) { if (e.key === "Escape") close(); }
 
-  function open() {
-    if (shown || busy || Date.now() - T0 < 8000) return;
-    if (document.querySelector("dialog[open]")) return;
+  function open(min) {
+    if (shown || busy || Date.now() - T0 < (min || 8000)) return false;
+    if (document.querySelector("dialog[open]")) return false;
     shown = true;
     var st = load(), code, exp;
     if (st && st.code && st.exp >= today()) { code = st.code; exp = st.exp; }
@@ -139,8 +140,19 @@
     document.body.appendChild(ov);
     lastFocus = document.activeElement;
     requestAnimationFrame(function () { if (ov) { ov.classList.add("on"); go.focus({ preventScroll: true }); } });
+    return true;
   }
 
+  // Trip pages: "Home", "All trips", breadcrumb or logo = leaving this trip.
+  // Show the offer first; closing it continues to the page they asked for.
+  if (!form) document.addEventListener("click", function (e) {
+    if (ov || shown || busy || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest(".tpg-back a[href], .crumbs a[href], a.logo[href]") : null;
+    if (!a || a.target === "_blank") return;
+    if (!open(3000)) return;
+    e.preventDefault();
+    pending = a.href;
+  });
   // Desktop: the mouse heads for the tabs or the address bar
   document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) open(); });
   // Phones and tablets: a quick scroll back up after reading, or coming back from another tab
