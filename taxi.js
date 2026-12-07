@@ -7,7 +7,7 @@
   var H = [["The Three Corners Sea Beach", 12, 24, 62, 124, 62], ["Akassia Sentido", 22, 44, 62, 124, 50], ["Akassia Swiss Resort", 22, 44, 62, 124, 62], ["Alam B&B Hostel", 25, 50, 70, 140, 72], ["Alexander the Great Resort", 22, 44, 65, 130, 65], ["Amarina Jannah Resort", 12, 24, 62, 124, 50], ["Amarina Queen Resort", 20, 40, 75, 150, 65], ["Beach Safari Resort", 22, 44, 80, 160, 80], ["Best Western Solitaire", 22, 44, null, null, null], ["Blend Elphinstone", 20, 40, 80, 160, 65], ["Bliss Nada Beach Resort", 17, 34, 75, 150, 75], ["Blue Lagoon", 32, 64, 92, 184, 92], ["Blue Reef", 19, 38, 80, 160, 65], ["Blue Vision Diving Hotel", 25, 50, 70, 140, 70], ["Brayka Bay", 20, 40, 80, 160, 65], ["Calimera Akassia", 30, 60, 50, 100, 50], ["Cardina Beach Resort (ex Aurora Bay)", 22, 44, 80, 160, 80], ["Casa Blue Resort", 16, 32, 75, 150, 75], ["Casa Mare Resort", 16, 32, 75, 150, 75], ["Cleopatra Signature Marsa Alam", 22, 44, null, null, null], ["Concorde Moreen Beach", 19, 38, 75, 150, 75], ["Coral Hills Resort", 22, 44, 62, 124, 62], ["Crystal Beach Resort", 19, 38, 65, 130, 65], ["Deep Blue Inn", 25, 50, 80, 160, 65], ["Deep South Eco Lodge", 27, 54, 85, 170, 80], ["Diamond Beach by Pearl Resort", 22, 44, null, null, null], ["Diving Station Reef Villa", 22, 44, 70, 140, 70], ["Dolphin Continental Hotel", 25, 50, null, null, 70], ["Dolphin Hotel Tourism", 22, 44, null, null, null], ["Dream Lagoon", 32, 64, 92, 184, 92], ["Dreams Beach Resort", 27, 54, 52, 104, 50], ["Eco Lodge Bedouin Valley", 27, 54, 70, 140, 80], ["El Quseir Hotel", 27, 54, 50, 100, 50], ["Fanadir Resort", 27, 54, 50, 100, 50], ["Fantazia", 40, 80, 92, null, 92], ["Flamenco Beach Resort", 29, 58, 50, 100, 50], ["Floriana Dream Lagoon", 32, 64, 92, 184, 92], ["Floriana Emerald Lagoon", 32, 64, 80, 160, 85], ["Gemma Beach Resort", 32, 64, 92, 184, 92], ["Gorgonia Resort", 42, 84, 100, 200, 100], ["Hilton Marsa Alam Nubian", 19, 38, 75, 150, 75], ["Hotelux Oriental Coast", 20, 40, 52, 104, 50], ["Jaz Costa Mares", 12, 24, 62, 124, 62], ["Jaz Elite Amara", 12, 24, 62, 124, 62], ["Jaz Elite Maraya Resort", 12, 24, 62, 124, 62], ["Jaz Elite Riviera", 12, 24, 62, 124, 62], ["Jaz Lamaya Resort", 12, 24, 62, 124, 62], ["Jaz Neo Dar El Madina", 12, 24, 62, 124, 62], ["Jaz Neo Grand Marsa (Resta)", 12, 24, 62, 124, 62], ["Jaz Neo Reef", 12, 24, 62, 124, 62], ["Jaz Samaya", 12, 24, 62, 124, 62], ["Jaz Solaya", 12, 24, 62, 124, 62], ["Julia Beach", 22, 44, 70, 140, 65], ["La Casa Guest House", 25, 50, 85, 170, 85], ["Lady Queen Apartments", 22, 44, 70, 140, 70], ["Laguna Beach Resort", 27, 54, 70, 140, 70], ["Lahami Bay", 52, 104, 112, 224, 112], ["Lazuli Hotel", 22, 44, 62, 124, 62], ["Light House Marsa Alam", 25, 50, 70, 140, 70], ["Malikia Resort Abu Dabbab", 20, 40, 80, 160, 65], ["Mangrove Bay Resort", 27, 54, 52, 104, 50], ["Marina Lodge Port Ghalib", 12, 24, 62, 124, 62], ["Marina Residence Port Ghalib", 12, 24, 62, 124, 62], ["Marsa Nakari", 27, 54, 92, 184, 92], ["Marsa Shagara Village", 19, 38, 75, 150, 75], ["Moon Resort Marsa Alam", 22, 44, 70, 140, 80], ["Mövenpick Resort El Quseir", 29, 58, 62, 124, 62], ["Novotel Resort", 20, 40, 62, 124, 50], ["Onatti Beach", 25, 50, 52, 104, 50], ["Oriental Bay", 20, 40, 62, 124, 62], ["Oyster Bay Beach", 19, 38, 65, 130, 65], ["Pensée Royal Garden Beach", 22, 44, null, null, null], ["Pickalbatros Oasis", 12, 24, 62, 124, 62], ["Pickalbatros Palace", 12, 24, 62, 124, 62], ["Pickalbatros Sands", 12, 24, 62, 124, 62], ["Pickalbatros Sea World", 22, 44, 62, 124, 62], ["Pickalbatros Villaggio Portofino", 20, 40, 75, 150, 75], ["Pickalbatros Vita Portofino", 20, 40, 75, 150, 75], ["Protels Crystal Beach Resort", 20, 40, 65, 130, 65], ["Radisson Marina Port Ghalib", 12, 24, 62, 124, 62], ["Rayhana Guest House", 25, 50, 85, null, 85], ["Red Sea Hotel Marsa Alam", 25, 50, null, null, 65], ["Reef House Marsa Alam", 25, 50, 65, 130, 65], ["Reef Oasis Suakin", 32, 64, 92, 184, 92], ["Rohanou Beach Resort & Ecolodge", 27, 54, 52, 104, 65], ["Roots Red Sea", 25, 50, null, null, 70], ["Royal Brayka Beach Resort", 20, 40, 80, 160, 65], ["Sataya Resort", 22, 44, 80, 160, 80], ["Sea Dream Hotel El Quseir", 27, 54, null, null, null], ["Sea View House Marsa Alam", 27, 54, 70, 140, 80], ["Sentido Reef Oasis Suakin", 32, 64, null, null, 92], ["Serina Beach", 32, 64, null, null, 92], ["Shams Alam", 42, 84, 100, 200, 100], ["Shoni Bay", 17, 34, 72, 144, 65], ["Silver Beach Red Sea Resort", 27, 54, 52, 104, 50], ["Solymar Reef", 12, 24, 52, 104, 52], ["Steigenberger Alaya", 12, 24, 62, 124, 62], ["Steigenberger Coraya", 12, 24, 62, 124, 62], ["Sultan Palace", 27, 54, null, null, null], ["Sunrise Anjum", 32, 64, 92, 184, 92], ["Swisstouch Oriental Resort", 22, 44, null, null, null], ["Swissôtel Resort El Quseir", 29, 58, 62, 124, 50], ["The Oasis Marsa Alam", 19, 38, 80, 160, 65], ["Three Corners Equinox El Naaba", 20, 40, 80, 160, 80], ["Three Corners Fayrouz Plaza", 12, 24, 62, 124, 62], ["Three Corners Happy Life", 20, 40, 75, 150, 75], ["Tondoba Ecolodge (Deep South Diving)", 32, 64, null, null, null], ["True Beach Resort", 32, 64, 92, 184, 92], ["Tui Blue Samaya", 12, 24, null, null, 52], ["Utopia Resort", 24, 48, 62, 124, 50], ["Veraclub Emerald Lagoon", 34, 68, null, null, null], ["Wadi Lahami Village", 52, 104, 112, 224, 112], ["Wadi Lahmy Azur", 52, 104, 112, 224, 112], ["Wadi Sabarah Lodge", 20, 40, 80, 160, 65], ["Zabargad", 52, 104, null, null, null]];
   var WA = "201141488101";
   var T = {
-    fr: { h: "Réservez votre taxi", sub: "Prix fixe par voiture · frais d'aéroport inclus · paiement le jour même", subR: "De votre hôtel vers n'importe où · paiement le jour même",
+    fr: { fl: "Numéro de vol", flPh: "ex. LH 1234", flErr: "Indiquez votre numéro de vol (ex. LH 1234) pour que le chauffeur puisse suivre votre vol.", h: "Réservez votre taxi", sub: "Prix fixe par voiture · frais d'aéroport inclus · paiement le jour même", subR: "De votre hôtel vers n'importe où · paiement le jour même",
       arr: "Arrivée", dep: "Départ", ride: "Autre trajet", air: "Aéroport", rmf: "Marsa Alam", hrg: "Hurghada", rmfL: "Marsa Alam (RMF)", hrgL: "Hurghada (HRG)",
       hotel: "Votre hôtel", from: "Départ (votre hôtel)", ph: "Tapez le nom de votre hôtel…", to: "Destination", toPh: "Où ? ex. Port Ghalib",
       none: "Pas dans la liste ? Gardez le nom de votre hôtel, nous vous enverrons le prix sur WhatsApp.", noneTo: "Tapez n'importe quel lieu : nous vous enverrons le prix sur WhatsApp.", base: "notre base",
@@ -16,7 +16,7 @@
       dPG: "Marina de Port Ghalib", dAD: "Plage d'Abu Dabbab", dHH: "Hurghada (tout hôtel)", dMA: "Ville de Marsa Alam",
       hi: "Bonjour Meko ! 👋 Je voudrais réserver un taxi :", fN: "Vol", mAd: "Adultes", mKid: "Enfants (5–11)", mInf: "Moins de 5 ans", prN: "Prix", pay: "paiement le jour même",
       ref: "Réf.", sent: "Envoyé via mantaalam.com", loc: "fr-FR", req: "Veuillez remplir ce champ.", less: "Moins", plus: "Plus" },
-    nl: { h: "Boek je taxi", sub: "Vaste prijs per auto · luchthaventoeslag inbegrepen · betalen op de dag zelf", subR: "Van je hotel naar elke bestemming · betalen op de dag zelf",
+    nl: { fl: "Vluchtnummer", flPh: "bijv. LH 1234", flErr: "Vul je vluchtnummer in (bijv. LH 1234), zodat de chauffeur je vlucht kan volgen.", h: "Boek je taxi", sub: "Vaste prijs per auto · luchthaventoeslag inbegrepen · betalen op de dag zelf", subR: "Van je hotel naar elke bestemming · betalen op de dag zelf",
       arr: "Aankomst", dep: "Vertrek", ride: "Andere rit", air: "Luchthaven", rmf: "Marsa Alam", hrg: "Hurghada", rmfL: "Marsa Alam (RMF)", hrgL: "Hurghada (HRG)",
       hotel: "Je hotel", from: "Van (je hotel)", ph: "Typ de naam van je hotel…", to: "Naar", toPh: "Waarheen? bijv. Port Ghalib",
       none: "Staat het er niet bij? Laat je hotelnaam staan, dan sturen we je de prijs via WhatsApp.", noneTo: "Typ een willekeurige plek: we sturen je de prijs via WhatsApp.", base: "onze basis",
@@ -25,7 +25,7 @@
       dPG: "Jachthaven Port Ghalib", dAD: "Strand Abu Dabbab", dHH: "Hurghada (elk hotel)", dMA: "Marsa Alam stad",
       hi: "Hoi Meko! 👋 Ik wil graag een taxi boeken:", fN: "Vlucht", mAd: "Volwassenen", mKid: "Kinderen (5–11)", mInf: "Jonger dan 5 jaar", prN: "Prijs", pay: "betalen op de dag zelf",
       ref: "Ref.", sent: "Verstuurd via mantaalam.com", loc: "nl-NL", req: "Vul dit veld in.", less: "Minder", plus: "Meer" },
-    en: { h: "Book your taxi", sub: "Fixed price per car · airport fee included · pay on the day", subR: "From your hotel to anywhere · pay on the day",
+    en: { fl: "Flight number", flPh: "e.g. LH 1234", flErr: "Please enter your flight number (e.g. LH 1234), so the driver can track your flight.", h: "Book your taxi", sub: "Fixed price per car · airport fee included · pay on the day", subR: "From your hotel to anywhere · pay on the day",
       arr: "Arrival", dep: "Departure", ride: "Other ride", air: "Airport", rmf: "Marsa Alam", hrg: "Hurghada", rmfL: "Marsa Alam (RMF)", hrgL: "Hurghada (HRG)",
       hotel: "Your hotel", from: "From (your hotel)", ph: "Type your hotel name…", to: "To", toPh: "Where to? e.g. Port Ghalib",
       none: "Not in the list? Keep your hotel name and we'll send you the price on WhatsApp.", noneTo: "Type any place: we'll send you the price on WhatsApp.", base: "our base",
@@ -34,7 +34,7 @@
       dPG: "Port Ghalib marina", dAD: "Abu Dabbab beach", dHH: "Hurghada (any hotel)", dMA: "Marsa Alam town",
       hi: "Hi Meko! 👋 I'd like to book a taxi:", fN: "Flight", mAd: "Adults", mKid: "Children (5–11)", mInf: "Under 5 years", prN: "Price", pay: "pay on the day",
       ref: "Ref", sent: "Sent via mantaalam.com", loc: "en-GB", req: "Please fill in this field.", less: "Fewer", plus: "More" },
-    de: { h: "Taxi buchen", sub: "Festpreis pro Auto · inkl. Flughafengebühr · Zahlung am Tag", subR: "Vom Hotel zu jedem Ziel · Zahlung am Tag",
+    de: { fl: "Flugnummer", flPh: "z. B. LH 1234", flErr: "Bitte geben Sie Ihre Flugnummer ein (z. B. LH 1234), damit der Fahrer Ihren Flug verfolgen kann.", h: "Taxi buchen", sub: "Festpreis pro Auto · inkl. Flughafengebühr · Zahlung am Tag", subR: "Vom Hotel zu jedem Ziel · Zahlung am Tag",
       arr: "Ankunft", dep: "Abreise", ride: "Andere Fahrt", air: "Flughafen", rmf: "Marsa Alam", hrg: "Hurghada", rmfL: "Marsa Alam (RMF)", hrgL: "Hurghada (HRG)",
       hotel: "Ihr Hotel", from: "Von (Ihr Hotel)", ph: "Hotelnamen eingeben…", to: "Nach", toPh: "Wohin? z. B. Port Ghalib",
       none: "Nicht in der Liste? Lassen Sie Ihren Hotelnamen stehen, wir schicken Ihnen den Preis per WhatsApp.", noneTo: "Geben Sie ein beliebiges Ziel ein: Den Preis schicken wir per WhatsApp.", base: "unser Standort",
@@ -43,7 +43,7 @@
       dPG: "Port Ghalib Marina", dAD: "Abu Dabbab Strand", dHH: "Hurghada (jedes Hotel)", dMA: "Marsa Alam Stadt",
       hi: "Hallo Meko! 👋 Ich möchte ein Taxi buchen:", fN: "Flug", mAd: "Erwachsene", mKid: "Kinder (5–11)", mInf: "Unter 5 Jahren", prN: "Preis", pay: "Zahlung am Tag",
       ref: "Ref", sent: "Gesendet über mantaalam.com", loc: "de-DE", req: "Bitte füllen Sie dieses Feld aus.", less: "Weniger", plus: "Mehr" },
-    it: { h: "Prenota il taxi", sub: "Prezzo fisso ad auto · tassa aeroportuale inclusa · paghi il giorno stesso", subR: "Dal tuo hotel a qualsiasi meta · paghi il giorno stesso",
+    it: { fl: "Numero di volo", flPh: "es. LH 1234", flErr: "Inserisci il numero di volo (es. LH 1234), così l'autista può seguire il tuo volo.", h: "Prenota il taxi", sub: "Prezzo fisso ad auto · tassa aeroportuale inclusa · paghi il giorno stesso", subR: "Dal tuo hotel a qualsiasi meta · paghi il giorno stesso",
       arr: "Arrivo", dep: "Partenza", ride: "Altra corsa", air: "Aeroporto", rmf: "Marsa Alam", hrg: "Hurghada", rmfL: "Marsa Alam (RMF)", hrgL: "Hurghada (HRG)",
       hotel: "Il tuo hotel", from: "Da (il tuo hotel)", ph: "Scrivi il nome dell'hotel…", to: "A", toPh: "Dove? es. Port Ghalib",
       none: "Non è in lista? Lascia il nome dell'hotel e ti mandiamo il prezzo su WhatsApp.", noneTo: "Scrivi qualsiasi luogo: ti mandiamo il prezzo su WhatsApp.", base: "la nostra base",
@@ -52,7 +52,7 @@
       dPG: "Marina di Port Ghalib", dAD: "Spiaggia di Abu Dabbab", dHH: "Hurghada (qualsiasi hotel)", dMA: "Marsa Alam città",
       hi: "Ciao Meko! 👋 Vorrei prenotare un taxi:", fN: "Volo", mAd: "Adulti", mKid: "Bambini (5–11)", mInf: "Sotto i 5 anni", prN: "Prezzo", pay: "pagamento il giorno stesso",
       ref: "Rif", sent: "Inviato da mantaalam.com", loc: "it-IT", req: "Compila questo campo.", less: "Meno", plus: "Più" },
-    pl: { h: "Zarezerwuj taksówkę", sub: "Stała cena za auto · z opłatą lotniskową · płatność w dniu przejazdu", subR: "Z hotelu w dowolne miejsce · płatność w dniu przejazdu",
+    pl: { fl: "Numer lotu", flPh: "np. LH 1234", flErr: "Podaj numer lotu (np. LH 1234), aby kierowca mógł śledzić Twój lot.", h: "Zarezerwuj taksówkę", sub: "Stała cena za auto · z opłatą lotniskową · płatność w dniu przejazdu", subR: "Z hotelu w dowolne miejsce · płatność w dniu przejazdu",
       arr: "Przylot", dep: "Wylot", ride: "Inny kurs", air: "Lotnisko", rmf: "Marsa Alam", hrg: "Hurghada", rmfL: "Marsa Alam (RMF)", hrgL: "Hurghada (HRG)",
       hotel: "Twój hotel", from: "Skąd (twój hotel)", ph: "Wpisz nazwę hotelu…", to: "Dokąd", toPh: "Dokąd? np. Port Ghalib",
       none: "Nie ma go na liście? Zostaw nazwę hotelu, a podamy cenę na WhatsAppie.", noneTo: "Wpisz dowolne miejsce: cenę podamy na WhatsAppie.", base: "nasza baza",
@@ -61,7 +61,7 @@
       dPG: "Marina Port Ghalib", dAD: "Plaża Abu Dabbab", dHH: "Hurghada (dowolny hotel)", dMA: "Marsa Alam miasto",
       hi: "Cześć Meko! 👋 Chcę zarezerwować taksówkę:", fN: "Lot", mAd: "Dorośli", mKid: "Dzieci (5–11)", mInf: "Poniżej 5 lat", prN: "Cena", pay: "płatność w dniu przejazdu",
       ref: "Nr", sent: "Wysłano z mantaalam.com", loc: "pl-PL", req: "Wypełnij to pole.", less: "Mniej", plus: "Więcej" },
-    cs: { h: "Rezervujte taxi", sub: "Pevná cena za auto · letištní poplatek v ceně · platba v den jízdy", subR: "Z hotelu kamkoli · platba v den jízdy",
+    cs: { fl: "Číslo letu", flPh: "např. LH 1234", flErr: "Zadejte prosím číslo letu (např. LH 1234), aby řidič mohl sledovat váš let.", h: "Rezervujte taxi", sub: "Pevná cena za auto · letištní poplatek v ceně · platba v den jízdy", subR: "Z hotelu kamkoli · platba v den jízdy",
       arr: "Přílet", dep: "Odlet", ride: "Jiná jízda", air: "Letiště", rmf: "Marsa Alam", hrg: "Hurghada", rmfL: "Marsa Alam (RMF)", hrgL: "Hurghada (HRG)",
       hotel: "Váš hotel", from: "Odkud (váš hotel)", ph: "Napište název hotelu…", to: "Kam", toPh: "Kam? např. Port Ghalib",
       none: "Není v seznamu? Nechte název hotelu a cenu vám pošleme přes WhatsApp.", noneTo: "Napište jakékoli místo: cenu vám pošleme přes WhatsApp.", base: "naše základna",
@@ -146,7 +146,8 @@
       pill("tbDir", "a", L.arr, "✈️", true) + pill("tbDir", "d", L.dep, "🏨") + pill("tbDir", "r", L.ride, "📍") + '</div>' +
     '<div class="tb-cb">' + cb("tbHotel", L.hotel, L.ph) + '</div>' +
     '<div id="tbAirB"><span class="tb-lab" id="tbAirL">' + esc(L.air) + '</span>' +
-      '<div class="tb-seg sm" role="radiogroup" aria-labelledby="tbAirL">' + pill("tbAir", "r", L.rmf, "", true) + pill("tbAir", "h", L.hrg) + '</div></div>' +
+      '<div class="tb-seg sm" role="radiogroup" aria-labelledby="tbAirL">' + pill("tbAir", "r", L.rmf, "", true) + pill("tbAir", "h", L.hrg) + '</div>' +
+      '<label class="tb-lab" for="tbFlight">' + esc(L.fl) + ' *</label><input class="tb-in" id="tbFlight" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="10" required aria-required="true" placeholder="' + esc(L.flPh) + '"></div>' +
     '<div class="tb-cb" id="tbToB" hidden>' + cb("tbTo", L.to, L.toPh) + '</div>' +
     '<span class="tb-lab">' + esc(L.pax) + '<small id="tbVeh"></small></span>' +
     '<div class="tb-ppl">' + step("tbAd", L.adL, "12+") + step("tbKid", L.kidL, "5–11") + step("tbInf", L.infL, "0–4") + '</div>' +
@@ -158,6 +159,7 @@
     '<div class="tb-done" id="tbDone" hidden aria-live="polite"><div class="tb-dh"><svg aria-hidden="true"><use href="#i-check"/></svg><div><h3 id="tbDT">' + esc(V.rt) + '</h3><p id="tbDX">' + esc(V.rx) + '</p></div></div>' +
     '<dl class="tb-sum"><div><dt>' + esc(V.lr) + '</dt><dd id="tbSR"></dd></div><div><dt>' + esc(L.date) + '</dt><dd id="tbSD"></dd></div>' +
     '<div><dt id="tbSTL"></dt><dd id="tbST"></dd></div><div><dt>' + esc(V.lg) + '</dt><dd id="tbSG"></dd></div><div><dt>' + esc(V.lv) + '</dt><dd id="tbSV"></dd></div>' +
+    '<div id="tbSFlW"><dt>' + esc(L.fl) + '</dt><dd id="tbSFl"></dd></div>' +
     '<div class="tb-big"><dt>' + esc(L.prN) + '</dt><dd id="tbSP"></dd></div></dl>' +
     '<p class="tb-ref">' + esc(L.ref) + ' <b id="tbSF"></b></p>' +
     '<button type="button" class="btn btn-wa" id="tbSend"><svg aria-hidden="true"><use href="#i-wa"/></svg><span id="tbSB">' + esc(V.rb) + '</span></button>' +
@@ -287,18 +289,21 @@
     e.preventDefault(); err.hidden = true;
     var ride = isRide(), need = ride ? [hin, tin, dt, tm] : [hin, dt, tm];
     for (var i = 0; i < need.length; i++) if (!need[i].value.trim()) { err.textContent = L.req; err.hidden = false; need[i].focus(); return; }
+    var fl = $("tbFlight"), fv = fl.value.toUpperCase().replace(/\s+/g, " ").trim();
+    if (!ride && !/^(?=.*\d)[A-Z0-9][A-Z0-9 \-]{2,9}$/.test(fv)) { err.textContent = L.flErr; err.hidden = false; fl.focus(); return; }
+    fl.value = fv;
     var arr = radio("tbDir") === "a", ht = hin.value.trim(), p = cost(chosen, dest);
     var ppl = L.mAd + ": " + N.tbAd + (N.tbKid ? " · " + L.mKid + ": " + N.tbKid : "") + (N.tbInf ? " · " + L.mInf + ": " + N.tbInf : "");
     var rf = ref(dt.value);
     var m = L.hi + "\n\n🚕 *" + path(ht) + "*\n" +
       "📅 " + fmt(dt.value) + " · 🕐 " + tm.value + " (" + (arr ? L.tA : L.tD) + ")" +
-      "\n👥 " + ppl + "\n🚗 " + vName() + (arr ? "\n✈️ " + L.fN + ": " : "") +
+      "\n👥 " + ppl + "\n🚗 " + vName() + (ride ? "" : "\n✈️ " + L.fN + ": " + fv) +
       "\n\n💶 *" + L.prN + ": " + (p ? eur(p) : L.ask) + "*" + (p ? " (" + unit() + ", " + L.pay + ")" : "") +
       "\n\n" + L.ref + ": " + rf + "\n_" + L.sent + "_";
     url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
     $("tbSR").textContent = path(ht); $("tbSD").textContent = fmt(dt.value);
     $("tbSTL").textContent = arr ? L.tA : L.tD; $("tbST").textContent = tm.value;
-    $("tbSG").textContent = ppl.split(" · ").join("\n"); $("tbSV").textContent = vName();
+    $("tbSG").textContent = ppl.split(" · ").join("\n"); $("tbSV").textContent = vName(); $("tbSFlW").hidden = ride; $("tbSFl").textContent = ride ? "" : fv;
     $("tbSP").textContent = p ? eur(p) + " · " + unit() + ", " + L.pay : L.ask; $("tbSF").textContent = rf;
     $("tbDT").textContent = V.rt; $("tbDX").textContent = V.rx; $("tbSB").textContent = V.rb;
     form.hidden = true; sub.hidden = true; done.hidden = false;
