@@ -4,6 +4,9 @@ var GOOGLE_REVIEW_URL = "https://maps.app.goo.gl/S1Ef3LDHTmreBn1dA";
 // Show a "See on Google" link next to "See on Facebook" (set to false to hide it)
 var SHOW_GOOGLE_LINK = true;
 
+// Anti-clickjacking: refuse to run inside another site's frame
+if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = "none"; } }
+
 (function () {
   // Google review button: shown only when the link above is filled in
   var g = document.getElementById("gReview");
