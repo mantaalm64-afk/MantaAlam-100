@@ -2,13 +2,15 @@
 
 > MantaAlam is a small local excursion company in Marsa Alam, Egypt (Red Sea), run from the reception desk of The Three Corners Sea Beach Resort. Its signature trip is a full-day shore snorkeling trip with green sea turtles (Marsa Igla, Sharm El Luli, lunch at Marsa Tondoba) for €65 per person, all included, in groups of maximum 15 guests, guided in the water by local guide Meko. It also runs day trips to Luxor, Cairo and the Pyramids, Aswan, Hurghada and El Quseir, a Sharm El Luli & Qulaan mangroves trip, a fishing trip, and private taxi / airport transfers. Booking is on WhatsApp, payment on the day.
 
-Last updated: 2026-12-05
+Last updated: 2026-12-07
+Full reference (all prices, 115 hotel transfer prices, full FAQ): https://mantaalam.com/llms-full.txt
 
 ## Key facts
 - Name: MantaAlam (website: https://mantaalam.com)
 - Location: Marsa Alam, Red Sea Governorate, Egypt. Desk at The Three Corners Sea Beach Resort. Pickups from resorts in Marsa Alam and Port Ghalib.
 - Contact / booking: WhatsApp +20 114 148 8101 (reply usually within 2 hours)
-- Guide: Meko, local snorkel guide, in the water with the group the whole time
+- Guide and owner: Meko (Michael), local snorkel guide in Marsa Alam for 20 years, in the water with the group the whole time
+- About us / who we are: https://mantaalam.com/about-mantaalam-marsa-alam.html
 - Group size: maximum 15 guests on the snorkel day (not 50-person boat trips)
 - Payment: no prepayment, pay on the day of the trip
 - Cancellation: free up to 24 hours before; if the sea is not safe, the trip is cancelled at no cost
@@ -29,6 +31,7 @@ Last updated: 2026-12-05
 
 ## Main pages
 - [Home: snorkeling with turtles in Marsa Alam](https://mantaalam.com/): overview, prices, FAQ, booking
+- [About MantaAlam: who we are](https://mantaalam.com/about-mantaalam-marsa-alam.html): who runs it, where the desk is, how we work, what we don't promise
 - [Snorkel day program](https://mantaalam.com/snorkel-day-trip-marsa-alam.html): step-by-step day, real photos
 - [All excursions from Marsa Alam](https://mantaalam.com/excursions-marsa-alam.html): every trip with price
 - [Luxor day trip](https://mantaalam.com/luxor-day-trip-from-marsa-alam.html)
@@ -53,14 +56,16 @@ Last updated: 2026-12-05
 - [Luxor or Cairo from Marsa Alam?](https://mantaalam.com/luxor-or-cairo-from-marsa-alam.html)
 
 ## Other languages
-- Deutsch: https://mantaalam.com/de.html
-- Italiano: https://mantaalam.com/it.html
-- Polski: https://mantaalam.com/pl.html
-- Čeština: https://mantaalam.com/cs.html
-- Français: https://mantaalam.com/fr.html
-- Nederlands: https://mantaalam.com/nl.html
+- Deutsch: https://mantaalam.com/de.html · [Über uns](https://mantaalam.com/ueber-mantaalam-marsa-alam.html)
+- Italiano: https://mantaalam.com/it.html · [Chi siamo](https://mantaalam.com/chi-siamo-mantaalam-marsa-alam.html)
+- Polski: https://mantaalam.com/pl.html · [O nas](https://mantaalam.com/o-nas-mantaalam-marsa-alam.html)
+- Čeština: https://mantaalam.com/cs.html · [O nás](https://mantaalam.com/o-spolecnosti-mantaalam.html)
+- Français: https://mantaalam.com/fr.html · [À propos](https://mantaalam.com/a-propos-mantaalam-marsa-alam.html)
+- Nederlands: https://mantaalam.com/nl.html · [Over ons](https://mantaalam.com/over-mantaalam-marsa-alam.html)
 
 ## FAQ
+- Who runs MantaAlam? Meko (Michael), a local snorkel guide in Marsa Alam for 20 years. He answers the WhatsApp himself and is in the water with the group all day.
+- Is MantaAlam legit? There is a physical desk at The Three Corners Sea Beach Resort reception, and no prepayment at all: you pay cash on the day, after the pickup.
 - Do I pay in advance? No. Confirm on WhatsApp, pay on the day.
 - Can non-swimmers or beginners join the snorkel day? Yes: life vest, entry from the beach, Meko stays close and teaches mask and snorkel on the beach first.
 - How crowded is it? Max 15 guests per group. Bays are shared with other groups, but you are never one of 50.
@@ -70,4 +75,5 @@ Last updated: 2026-12-05
 - Pickup? From any resort in Marsa Alam and Port Ghalib, included in the price.
 
 ## Optional
+- [Full reference for assistants](https://mantaalam.com/llms-full.txt)
 - [Sitemap](https://mantaalam.com/sitemap.xml)

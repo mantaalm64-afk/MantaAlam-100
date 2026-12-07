@@ -1,5 +1,19 @@
 # MantaAlam welcomes search engines and AI assistants.
+# Small-group snorkeling and day trips in Marsa Alam, Egypt.
+# Machine-readable summary for assistants: https://mantaalam.com/llms.txt
+# Full reference (all prices and FAQ):      https://mantaalam.com/llms-full.txt
 User-agent: *
+Allow: /
+
+# Search engines
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: GoogleOther
+User-agent: Bingbot
+User-agent: SeznamBot
+User-agent: YandexBot
+User-agent: DuckDuckBot
+User-agent: Applebot
 Allow: /
 
 # AI search & assistant crawlers (explicitly allowed)
@@ -9,17 +23,24 @@ User-agent: GPTBot
 User-agent: Claude-SearchBot
 User-agent: Claude-User
 User-agent: ClaudeBot
+User-agent: anthropic-ai
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Google-Extended
-User-agent: Applebot
+User-agent: Google-CloudVertexBot
 User-agent: Applebot-Extended
-User-agent: Bingbot
 User-agent: DuckAssistBot
 User-agent: MistralAI-User
 User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
 User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: YouBot
+User-agent: AI2Bot
+User-agent: Diffbot
+User-agent: cohere-ai
 User-agent: CCBot
+User-agent: FirecrawlAgent
 Allow: /
 
 Sitemap: https://mantaalam.com/sitemap.xml
