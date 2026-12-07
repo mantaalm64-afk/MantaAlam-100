@@ -341,8 +341,8 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
 <section class="hero">
   <div class="hero-in">
     <div class="hero-media"><img src="green-sea-turtle-marsa-alam.webp" width="1200" height="675" alt="Grüne Meeresschildkröte beim Schnorcheln in Marsa Alam" fetchpriority="high">
-      <video id="heroVid" class="hero-vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <script>(function(){var v=document.getElementById("heroVid");if(!v)return;var c=navigator.connection,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if((c&&c.saveData)||rm){v.remove();return;}function go(){v.src="hero.mp4?v=6";v.preload="auto";var p=v.play();if(p&&p.catch)p.catch(function(){});}if(document.readyState==="complete")go();else addEventListener("load",go);})();</script></div>
+      <video id="heroVid" class="hero-vid" muted autoplay loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <script>(function(){var v=document.getElementById("heroVid");if(!v)return;var c=navigator.connection,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if((c&&c.saveData)||rm){v.remove();return;}function go(){v.src="hero.mp4?v=6";v.preload="auto";var p=v.play();if(p&&p.catch)p.catch(function(){var ev=["touchstart","click","scroll","keydown"],t=function(){ev.forEach(function(n){removeEventListener(n,t,true);});var q=v.play();if(q&&q.catch)q.catch(function(){});};ev.forEach(function(n){addEventListener(n,t,{capture:true,passive:true});});});}if(document.readyState==="complete")go();else addEventListener("load",go);})();</script></div>
     <div class="hero-txt">
       <h1>Schnorchelausflug in Marsa Alam: Schildkröten mit 15 Gästen statt 50.</h1>
       <p>Ein Guide mit Ihnen im Wasser, Zeit, um wirklich bei einer Schildkröte zu bleiben, und ein Preis mit allem inklusive: Hotelabholung, Ausrüstung, Mittagessen und Parkgebühren.</p>
