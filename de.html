@@ -632,7 +632,7 @@ q(".bk-edit").addEventListener("click",function(){done.hidden=true;f.hidden=fals
 </div>
 
 <script src="coupon.js?v=2" defer></script>
-<script src="exit.js?v=1" defer></script>
+<script src="exit.js?v=2" defer></script>
 <script src="site.js" defer></script>
 <script>(function(){var de=document.documentElement;function cl(d){if(d&&d.open)d.close();}document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var b=t.closest("[data-dlg]");if(b){var d=document.getElementById(b.getAttribute("data-dlg"));if(d&&d.showModal){e.preventDefault();d.showModal();de.classList.add("dlg-open");}return;}if(t.closest(".tp-x")){cl(t.closest("dialog"));return;}var a=t.closest("dialog.tp a");if(a)cl(a.closest("dialog"));});var ds=document.querySelectorAll("dialog.tp");for(var i=0;i<ds.length;i++){ds[i].addEventListener("close",function(){de.classList.remove("dlg-open");});ds[i].addEventListener("click",function(e){if(e.target===this)this.close();});}})();</script>
 </body>
