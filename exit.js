@@ -1,7 +1,7 @@
 /* MantaAlam welcome offer for hesitant visitors
    When a visitor is about to leave a trip page, a coupon with a flying manta
    offers 10 % off. The code (MANTA-EEERRC) is valid for 3 days and is read by
-   coupon.js in the booking form. Shown at most once a week per browser. */
+   coupon.js in the booking form. Shown once per visit (browser session); ?offer=1 forces it for testing. */
 (function () {
   "use strict";
   var A = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ", EPOCH = Date.UTC(2026, 0, 1), DAY = 864e5, VALID_DAYS = 3, KEY = "ma_welcome";
@@ -29,8 +29,10 @@
   function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
 
   try { var q = new URLSearchParams(location.search); if (q.get("c") || q.get("coupon")) return; } catch (e) {}
-  var st0 = load();
-  if (st0 && st0.seen && Date.now() - st0.seen < 7 * DAY) return;
+  var SK = "ma_welcome_s", force = false;
+  try { force = new URLSearchParams(location.search).get("offer") === "1"; } catch (e) {}
+  function seenNow() { try { return !!sessionStorage.getItem(SK); } catch (e) { return false; } }
+  if (!force && seenNow()) return;
 
   // Where the "use" button leads: this trip's booking form, or the home booking form
   var form = document.getElementById("bkForm");
@@ -103,12 +105,14 @@
 
   function open(min) {
     if (shown || busy || Date.now() - T0 < (min || 8000)) return false;
+    if (!force && seenNow()) { shown = true; return false; }
     if (document.querySelector("dialog[open]")) return false;
     shown = true;
     var st = load(), code, exp;
     if (st && st.code && st.exp >= today()) { code = st.code; exp = st.exp; }
     else { exp = today() + VALID_DAYS * DAY; code = makeCode(exp); }
     save({ code: code, exp: exp, seen: Date.now() });
+    try { sessionStorage.setItem(SK, "1"); } catch (e) {}
 
     var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
     ov = document.createElement("div"); ov.className = "mx-ov";
