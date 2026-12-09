@@ -74,7 +74,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
 // Last-minute deals button (reads deals.txt; hidden when there are none)
 (function () {
   var s = document.createElement("script");
-  s.src = "deals.js?v=1"; s.defer = true;
+  s.src = "deals.js?v=2"; s.defer = true;
   document.head.appendChild(s);
 })();
 
