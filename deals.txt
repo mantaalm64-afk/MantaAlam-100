@@ -1,0 +1,11 @@
+# MantaAlam – last-minute deals
+# One line per deal:   date   trip   discount%   free seats
+# Example:             2026-12-10   snorkel   10   4
+#
+# trip names: snorkel  luxor  luxor-private  cairo-plane  cairo-road
+#             aswan  hurghada  quseir  luli  fishing
+#
+# A deal disappears by itself after its date.
+# No deals = the button is hidden.
+# Lines starting with # are ignored.
+

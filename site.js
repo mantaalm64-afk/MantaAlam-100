@@ -70,3 +70,10 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 })();
+
+// Last-minute deals button (reads deals.txt; hidden when there are none)
+(function () {
+  var s = document.createElement("script");
+  s.src = "deals.js?v=1"; s.defer = true;
+  document.head.appendChild(s);
+})();
