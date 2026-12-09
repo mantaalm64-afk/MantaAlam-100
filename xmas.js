@@ -19,7 +19,7 @@
   var KEY = "ma_xmas_off", MKEY = "ma_xmas_mute", VKEY = "ma_xmas_voice", off = false, muted = false;
   try { off = localStorage.getItem(KEY) === "1"; muted = localStorage.getItem(MKEY) === "1"; } catch (e) {}
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var doc = document, body = doc.body, W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var doc = document, body = doc.body, W = 0, H = 0, DPR = 1;   // snow canvas at 1x: much lighter on phones
   var small = window.innerWidth < 700;
   var lang = (doc.documentElement.lang || "en").slice(0, 2);
   var LOCAL = { de: "Frohe Weihnachten!", it: "Buon Natale!", pl: "Wesołych Świąt!", cs: "Veselé Vánoce!", fr: "Joyeux Noël !", nl: "Vrolijk kerstfeest!" }[lang] || "";
@@ -29,7 +29,7 @@
   var css =
     ".xm-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}" +
     ".xm-santa{position:fixed;left:0;top:0;width:380px;aspect-ratio:760/526;pointer-events:none;z-index:46;will-change:transform;display:none;" +
-    "filter:drop-shadow(0 0 10px rgba(255,232,170,.45)) drop-shadow(0 10px 14px rgba(12,44,66,.26))}" +
+    "}" +
     ".xm-santa img{position:absolute;inset:0;width:100%;height:100%;display:block}" +
     ".xm-sl{clip-path:polygon(0 0," + SEAM + ",0 100%)}" +
     ".xm-rd{clip-path:polygon(" + SEAM + ",100% 100%,100% 0);transform-origin:45% 50%;will-change:transform}" +
@@ -49,13 +49,15 @@
     ".xm-l2{font-size:1.12rem;color:#1B7A3A;margin-top:2px}.xm-l3{font-size:1.02rem;color:#0C2C42}" +
     ".xm-l3 small{display:block;font-size:.84rem;font-weight:700;color:#B4532A;margin-top:1px}" +
     ".xm-bub.s2 .xm-l2,.xm-bub.s3 .xm-l3{opacity:1;transform:none}" +
-    ".xm-bal{position:fixed;left:0;top:0;pointer-events:none;z-index:44;will-change:transform;filter:drop-shadow(0 6px 8px rgba(12,44,66,.18))}" +
+    ".xm-bal{position:fixed;left:0;top:0;pointer-events:none;z-index:44;will-change:transform}" +
     ".xm-lights{position:absolute;left:0;right:0;bottom:-28px;height:30px;pointer-events:none;overflow:hidden;z-index:1}" +
     ".xm-lights svg{display:block;width:100%;height:30px}" +
-    ".xm-b{animation:xmTw 2.2s ease-in-out infinite}" +
+    ".xm-b{animation:xmTw 2.4s steps(1) infinite}" +
     "@keyframes xmTw{0%,100%{opacity:1}50%{opacity:.4}}" +
     ".xm-tg,.xm-sd{position:fixed;left:12px;bottom:18px;z-index:61;width:40px;height:40px;border-radius:50%;border:1px solid #CFE3F1;background:rgba(255,255,255,.92);color:#2F7FB5;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(12,44,66,.18);display:flex;align-items:center;justify-content:center;padding:0}" +
     ".xm-sd{bottom:66px;font-size:17px}" +
+    ".xm-sd.hint{background:#E53935;border-color:#E53935;animation:xmHint 1s ease-in-out infinite}" +
+    "@keyframes xmHint{50%{transform:scale(1.18)}}" +
     ".xm-tg.off{color:#9AA8B4;text-decoration:line-through}" +
     "@media(max-width:899px){.xm-tg{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:36px;height:36px;font-size:18px}" +
     ".xm-sd{bottom:calc(128px + env(safe-area-inset-bottom,0px));width:36px;height:36px;font-size:15px}}" +
@@ -83,7 +85,7 @@
     s += '" fill="none" stroke="#2F3B46" stroke-width="1.6" opacity=".7"/>';
     for (var j = 0; j < n; j++) {
       var x = j * gap + gap / 2, c = cols[j % cols.length];
-      s += '<g class="xm-b" style="animation-delay:' + ((j * 0.41) % 2.2).toFixed(2) + 's">' +
+      s += '<g class="xm-b" style="animation-delay:' + (j % 3) * .8 + 's">' +
         '<circle cx="' + x + '" cy="17" r="11" fill="' + c + '" opacity=".28"/>' +
         '<rect x="' + (x - 2.2) + '" y="6.5" width="4.4" height="4" rx="1" fill="#4A5864"/>' +
         '<ellipse cx="' + x + '" cy="17" rx="5.2" ry="7" fill="' + c + '"/>' +
@@ -141,7 +143,7 @@
   }
 
   /* ---------- Santa's voice ---------- */
-  var voice = null, unlocked = !!(navigator.userActivation && navigator.userActivation.hasBeenActive), spoke = false;
+  var voice = null, unlocked = false, spoke = false;
   function voiceDue() {   // at most once every 75 s, also across pages
     try { return Date.now() - (+sessionStorage.getItem(VKEY) || 0) > 75000; } catch (e) { return true; }
   }
@@ -150,22 +152,24 @@
     try {
       voice.muted = false; voice.currentTime = 0;
       var pr = voice.play();
-      var ok = function () { spoke = true; try { sessionStorage.setItem(VKEY, String(Date.now())); } catch (e) {} };
-      if (pr && pr.then) pr.then(ok, function () {}); else ok();
+      var ok = function () { spoke = unlocked = true; if (sd) sd.classList.remove("hint"); try { sessionStorage.setItem(VKEY, String(Date.now())); } catch (e) {} };
+      // blocked by the browser (guest hasn't tapped yet): make the speaker button pulse so they can tap it
+      if (pr && pr.then) pr.then(ok, function () { if (sd) sd.classList.add("hint"); }); else ok();
     } catch (e) {}
   }
+  var unlocking = false;
   function onGesture() {
-    if (unlocked || !voice) { unlocked = true; return; }
-    unlocked = true;
-    if (bub && bub.classList.contains("on")) { playVoice(); return; }   // Santa is talking right now
-    if (muted) return;
-    try {   // unlock audio for later (needed on iPhone/iPad)
+    if (!voice || unlocked || unlocking || muted) return;
+    if (bub && bub.classList.contains("on") && !spoke && voiceDue()) { playVoice(); return; }   // Santa is talking right now
+    unlocking = true;
+    try {   // play silently once inside the tap, so later plays are allowed (needed on iPhone/iPad)
       voice.muted = true;
       var pr = voice.play();
-      if (pr && pr.then) pr.then(function () { voice.pause(); voice.currentTime = 0; voice.muted = false; }, function () { voice.muted = false; });
-    } catch (e) {}
+      var done = function () { voice.pause(); voice.currentTime = 0; voice.muted = false; unlocked = true; unlocking = false; };
+      if (pr && pr.then) pr.then(done, function () { voice.muted = false; unlocking = false; }); else done();
+    } catch (e) { unlocking = false; }
   }
-  ["pointerdown", "keydown", "touchend"].forEach(function (ev) { doc.addEventListener(ev, onGesture, { capture: true, passive: true }); });
+  ["pointerup", "touchend", "click", "keydown"].forEach(function (ev) { doc.addEventListener(ev, onGesture, { capture: true, passive: true }); });
 
   /* ---------- Santa (real sleigh photo, cut out) ---------- */
   var santa = null, rd = null, bub = null, ready = false;
@@ -287,7 +291,8 @@
   var raf = 0, last = 0, running = false;
   function frame(t) {
     raf = requestAnimationFrame(frame);
-    var dt = last ? Math.min((t - last) / 16.67, 3) : 1; last = t;
+    if (last && t - last < 30) return;   // ~30 fps is plenty for snow and keeps the page (and videos) smooth
+    var dt = last ? Math.min((t - last) / 16.67, 4) : 1; last = t;
     cx.clearRect(0, 0, W, H);
     // snow
     for (var i = 0; i < flakes.length; i++) {
@@ -329,7 +334,7 @@
       cv = doc.createElement("canvas"); cv.className = "xm-cv"; cv.setAttribute("aria-hidden", "true"); cx = cv.getContext("2d");
       body.appendChild(cv); size();
       sprites = [sprite(0, 3.4), sprite(0, 5.4), sprite(1, 9), sprite(1, 13)];
-      var n = Math.round(Math.min(small ? 42 : 90, W / (small ? 9 : 14)));
+      var n = Math.round(Math.min(small ? 28 : 60, W / (small ? 12 : 18)));
       for (var i = 0; i < n; i++) flakes.push(newFlake(false));
       santa = doc.createElement("div"); santa.className = "xm-santa"; santa.setAttribute("aria-hidden", "true");
       var src = "santa-sleigh.webp?v=1";
@@ -338,7 +343,7 @@
       rd = santa.querySelector(".xm-rd");
       santa.querySelector(".xm-sl").onload = function () { ready = true; };
       body.appendChild(santa); buildBubble();
-      voice = new Audio(); voice.preload = "auto"; voice.src = "santa-voice.mp3?v=1";
+      voice = new Audio(); voice.preload = "none"; voice.src = "santa-voice.mp3?v=1";
     }
     cv.style.display = "block"; running = true; last = 0;
     S.st = "wait"; S.next = performance.now() + 3000; bNext = performance.now() + 1200;
@@ -368,6 +373,9 @@
     else { if (lights) lights.style.display = ""; else buildLights(); start(); }
   };
   sd.onclick = function () {
+    if (sd.classList.contains("hint") && !muted) {   // guest tapped the pulsing speaker: play Santa now
+      sd.classList.remove("hint"); spoke = false; try { sessionStorage.removeItem(VKEY); } catch (e) {} playVoice(); return;
+    }
     muted = !muted; try { localStorage.setItem(MKEY, muted ? "1" : "0"); } catch (e) {}
     label();
     if (muted) { if (voice) try { voice.pause(); } catch (e) {} }
