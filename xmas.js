@@ -3,8 +3,9 @@
    Santa's sleigh rises from the bottom and flies straight across on a gentle random
    curve until it leaves the screen, then comes back later on a new path. The reindeer
    gallop, and Santa says "Ho ho ho! Merry Christmas from MantaAlam!" (santa-voice.mp3).
-   Browsers only allow sound after the guest has tapped or clicked the page once, so the
-   voice starts from then on; the 🔊 button mutes it.
+   Browsers only allow sound after the guest has touched the page once, so Santa speaks
+   right on that first touch (flying in if he isn't already) and by himself after that;
+   the 🔊 button mutes it.
    Nothing here blocks clicks; it pauses when the tab is hidden and stays still
    for people who prefer reduced motion. Force it on for testing with ?xmas=1 */
 (function () {
@@ -154,13 +155,21 @@
       var pr = voice.play();
       var ok = function () { spoke = unlocked = true; if (sd) sd.classList.remove("hint"); try { sessionStorage.setItem(VKEY, String(Date.now())); } catch (e) {} };
       // blocked by the browser (guest hasn't tapped yet): make the speaker button pulse so they can tap it
-      if (pr && pr.then) pr.then(ok, function () { if (sd) sd.classList.add("hint"); }); else ok();
+      spoke = true;   // one tap fires several events: don't restart the voice for each of them
+      if (pr && pr.then) pr.then(ok, function () { spoke = false; if (sd) sd.classList.add("hint"); }); else ok();
     } catch (e) {}
   }
   var unlocking = false;
   function onGesture() {
     if (!voice || unlocked || unlocking || muted) return;
-    if (bub && bub.classList.contains("on") && !spoke && voiceDue()) { playVoice(); return; }   // Santa is talking right now
+    if (spoke) { unlocked = true; return; }   // the voice is already playing from this tap
+    if (running && !spoke && voiceDue()) {
+      // the guest's first touch: Santa answers straight away (a real, unmuted play inside the tap
+      // is what unlocks sound on every browser, iPhone included)
+      if (S.st === "wait" && ready) launch();
+      if (S.st === "fly" && !S.talked) { S.talked = true; S.talk = performance.now(); S.below = false; bub.classList.add("on"); }
+      playVoice(); return;
+    }
     unlocking = true;
     try {   // play silently once inside the tap, so later plays are allowed (needed on iPhone/iPad)
       voice.muted = true;
