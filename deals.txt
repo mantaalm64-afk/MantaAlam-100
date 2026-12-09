@@ -8,4 +8,5 @@
 # A deal disappears by itself after its date.
 # No deals = the button is hidden.
 # Lines starting with # are ignored.
-
+2026-12-10 snorkel 10 4
+2026-12-11 luxor 10 2
