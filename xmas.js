@@ -1,7 +1,10 @@
 /* MantaAlam Christmas magic: snow, Santa's sleigh, balloons and lights.
    Runs only from 1 Dec to 8 Jan (Cairo time). Visitors can switch it off (❄ button).
-   Santa rises slowly from the bottom on a random path, stops to greet the guest
-   ("Ho ho ho! Merry Christmas!"), then flies away somewhere new.
+   Santa's sleigh rises from the bottom and flies straight across on a gentle random
+   curve until it leaves the screen, then comes back later on a new path. The reindeer
+   gallop, and Santa says "Ho ho ho! Merry Christmas from MantaAlam!" (santa-voice.mp3).
+   Browsers only allow sound after the guest has tapped or clicked the page once, so the
+   voice starts from then on; the 🔊 button mutes it.
    Nothing here blocks clicks; it pauses when the tab is hidden and stays still
    for people who prefer reduced motion. Force it on for testing with ?xmas=1 */
 (function () {
@@ -13,48 +16,55 @@
   var inSeason = day >= "12-01" || day <= "01-08";
   if (!inSeason && !force) return;
 
-  var KEY = "ma_xmas_off", SKEY = "ma_xmas_snd", off = false, sound = false;
-  try { off = localStorage.getItem(KEY) === "1"; sound = localStorage.getItem(SKEY) === "1"; } catch (e) {}
+  var KEY = "ma_xmas_off", MKEY = "ma_xmas_mute", VKEY = "ma_xmas_voice", off = false, muted = false;
+  try { off = localStorage.getItem(KEY) === "1"; muted = localStorage.getItem(MKEY) === "1"; } catch (e) {}
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var doc = document, body = doc.body, W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
   var small = window.innerWidth < 700;
   var lang = (doc.documentElement.lang || "en").slice(0, 2);
   var LOCAL = { de: "Frohe Weihnachten!", it: "Buon Natale!", pl: "Wesołych Świąt!", cs: "Veselé Vánoce!", fr: "Joyeux Noël !", nl: "Vrolijk kerstfeest!" }[lang] || "";
 
+  // the picture is split along this line so the reindeer can gallop on their own (percent of the image)
+  var SEAM = "42.9% 0,42.9% 50%,45.5% 52.2%,49.3% 54.4%,49.9% 61%,49.5% 68.6%,51.3% 72.4%,53% 75.6%,53% 100%";
   var css =
     ".xm-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}" +
-    ".xm-santa{position:fixed;left:0;top:0;width:380px;pointer-events:none;z-index:46;will-change:transform;display:none}" +
-    ".xm-santa img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 10px rgba(255,232,170,.5)) drop-shadow(0 10px 14px rgba(12,44,66,.28));transition:filter .8s}" +
-    ".xm-santa.greet img{filter:drop-shadow(0 0 22px rgba(255,210,120,.85)) drop-shadow(0 10px 14px rgba(12,44,66,.25))}" +
-    ".xm-bub{position:fixed;left:0;top:0;z-index:47;pointer-events:none;background:#fff;border:3px solid #E53935;border-radius:22px;padding:10px 16px 11px;" +
+    ".xm-santa{position:fixed;left:0;top:0;width:380px;aspect-ratio:760/526;pointer-events:none;z-index:46;will-change:transform;display:none;" +
+    "filter:drop-shadow(0 0 10px rgba(255,232,170,.45)) drop-shadow(0 10px 14px rgba(12,44,66,.26))}" +
+    ".xm-santa img{position:absolute;inset:0;width:100%;height:100%;display:block}" +
+    ".xm-sl{clip-path:polygon(0 0," + SEAM + ",0 100%)}" +
+    ".xm-rd{clip-path:polygon(" + SEAM + ",100% 100%,100% 0);transform-origin:45% 50%;will-change:transform}" +
+    ".xm-bub{position:fixed;left:0;top:0;z-index:47;pointer-events:none;background:#fff;border:3px solid #E53935;border-radius:22px;padding:9px 16px 10px;" +
     "box-shadow:0 10px 26px rgba(12,44,66,.28);text-align:center;line-height:1.2;opacity:0;transform:scale(.6);transform-origin:var(--tx,50%) 100%;transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1);white-space:nowrap}" +
     ".xm-bub.on{opacity:1;transform:scale(1)}" +
     ".xm-bub::after{content:'';position:absolute;bottom:-14px;left:var(--tx,50%);margin-left:-11px;border:11px solid transparent;border-top:14px solid #E53935;border-bottom:0}" +
     ".xm-bub::before{content:'';position:absolute;bottom:-9px;left:var(--tx,50%);margin-left:-8px;border:8px solid transparent;border-top:10px solid #fff;border-bottom:0;z-index:1}" +
-    ".xm-ho{display:block;font-size:1.55rem;font-weight:800;color:#D32F2F;letter-spacing:.5px}" +
+    ".xm-bub.dn{transform-origin:var(--tx,50%) 0}" +
+    ".xm-bub.dn::after{bottom:auto;top:-14px;border-top:0;border-bottom:14px solid #E53935}" +
+    ".xm-bub.dn::before{bottom:auto;top:-9px;border-top:0;border-bottom:10px solid #fff}" +
+    ".xm-ho{display:block;font-size:1.5rem;font-weight:800;color:#D32F2F;letter-spacing:.5px}" +
     ".xm-ho span{display:inline-block;opacity:0;transform:translateY(8px) scale(.4)}" +
-    ".xm-ho span.p{animation:xmPop .55s cubic-bezier(.3,1.8,.5,1) forwards}" +
+    ".xm-ho span.p{animation:xmPop .5s cubic-bezier(.3,1.8,.5,1) forwards}" +
     "@keyframes xmPop{to{opacity:1;transform:none}}" +
-    ".xm-mc{display:block;font-size:1.15rem;font-weight:800;color:#1B7A3A;opacity:0;transition:opacity .5s;margin-top:2px}" +
-    ".xm-mc small{display:block;font-size:.86rem;font-weight:700;color:#B4532A;margin-top:1px}" +
-    ".xm-bub.mc .xm-mc{opacity:1}" +
-    ".xm-snd{pointer-events:auto;position:absolute;top:-14px;right:-14px;width:32px;height:32px;border-radius:50%;border:2px solid #E53935;background:#fff;font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
-    ".xm-bub:not(.on) .xm-snd{pointer-events:none}" +
+    ".xm-l2,.xm-l3{display:block;font-weight:800;opacity:0;transform:translateY(4px);transition:opacity .45s,transform .45s}" +
+    ".xm-l2{font-size:1.12rem;color:#1B7A3A;margin-top:2px}.xm-l3{font-size:1.02rem;color:#0C2C42}" +
+    ".xm-l3 small{display:block;font-size:.84rem;font-weight:700;color:#B4532A;margin-top:1px}" +
+    ".xm-bub.s2 .xm-l2,.xm-bub.s3 .xm-l3{opacity:1;transform:none}" +
     ".xm-bal{position:fixed;left:0;top:0;pointer-events:none;z-index:44;will-change:transform;filter:drop-shadow(0 6px 8px rgba(12,44,66,.18))}" +
     ".xm-lights{position:absolute;left:0;right:0;bottom:-28px;height:30px;pointer-events:none;overflow:hidden;z-index:1}" +
     ".xm-lights svg{display:block;width:100%;height:30px}" +
     ".xm-b{animation:xmTw 2.2s ease-in-out infinite}" +
     "@keyframes xmTw{0%,100%{opacity:1}50%{opacity:.4}}" +
-    ".xm-tg{position:fixed;left:12px;bottom:18px;z-index:61;width:40px;height:40px;border-radius:50%;border:1px solid #CFE3F1;background:rgba(255,255,255,.92);color:#2F7FB5;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(12,44,66,.18);display:flex;align-items:center;justify-content:center}" +
+    ".xm-tg,.xm-sd{position:fixed;left:12px;bottom:18px;z-index:61;width:40px;height:40px;border-radius:50%;border:1px solid #CFE3F1;background:rgba(255,255,255,.92);color:#2F7FB5;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(12,44,66,.18);display:flex;align-items:center;justify-content:center;padding:0}" +
+    ".xm-sd{bottom:66px;font-size:17px}" +
     ".xm-tg.off{color:#9AA8B4;text-decoration:line-through}" +
-    "@media(max-width:899px){.xm-tg{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:36px;height:36px;font-size:18px}}" +
-    "@media(max-width:699px){.xm-santa{width:min(260px,66vw)}.xm-ho{font-size:1.25rem}.xm-mc{font-size:1rem}.xm-bub{padding:8px 13px 9px;border-radius:18px}}" +
+    "@media(max-width:899px){.xm-tg{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:36px;height:36px;font-size:18px}" +
+    ".xm-sd{bottom:calc(128px + env(safe-area-inset-bottom,0px));width:36px;height:36px;font-size:15px}}" +
+    "@media(max-width:699px){.xm-santa{width:min(270px,68vw)}.xm-ho{font-size:1.22rem}.xm-l2{font-size:.98rem}.xm-l3{font-size:.92rem}.xm-bub{padding:7px 12px 8px;border-radius:18px}}" +
     "@media(prefers-reduced-motion:reduce){.xm-b{animation:none}}";
   var st = doc.createElement("style"); st.textContent = css; doc.head.appendChild(st);
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function ease(p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
   function hdrBottom() {
     var h = doc.querySelector("header"), t = doc.querySelector(".taxibar"), y = h ? h.getBoundingClientRect().bottom : 0;
     if (t) y = Math.max(y, t.getBoundingClientRect().bottom);
@@ -130,116 +140,134 @@
       rot: Math.random() * 6.28, vr: (Math.random() - .5) * .018, s: crystal ? (r > 10.5 ? 3 : 2) : (r > 4 ? 1 : 0) };
   }
 
-  /* ---------- Santa (real sleigh photo, cut out) ---------- */
-  var santa = null, simg = null, bub = null, ready = false;
-  var S = { st: "wait", next: 0, t: 0, dur: 1, p: [], x: 0, y: 0, f: 1, fx: 1, sc: 1, rot: 0, nz: [] };
-  // where Santa's head and the sleigh's back runner sit inside the picture (fractions)
-  var HEAD = [.14, .36], TAIL = [.05, .9];
-
-  function speak() {
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+  /* ---------- Santa's voice ---------- */
+  var voice = null, unlocked = !!(navigator.userActivation && navigator.userActivation.hasBeenActive), spoke = false;
+  function voiceDue() {   // at most once every 75 s, also across pages
+    try { return Date.now() - (+sessionStorage.getItem(VKEY) || 0) > 75000; } catch (e) { return true; }
+  }
+  function playVoice() {
+    if (!voice || muted || spoke || !voiceDue()) return;
     try {
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance("Ho, ho, ho! Merry Christmas!");
-      u.lang = "en-GB"; u.pitch = .45; u.rate = .82; u.volume = 1;
-      var vs = speechSynthesis.getVoices(), pick = null;
-      for (var i = 0; i < vs.length && !pick; i++) if (/^en/i.test(vs[i].lang) && /male|daniel|george|arthur|fred|david|guy|ryan/i.test(vs[i].name) && !/female/i.test(vs[i].name)) pick = vs[i];
-      if (pick) u.voice = pick;
-      speechSynthesis.speak(u);
+      voice.muted = false; voice.currentTime = 0;
+      var pr = voice.play();
+      var ok = function () { spoke = true; try { sessionStorage.setItem(VKEY, String(Date.now())); } catch (e) {} };
+      if (pr && pr.then) pr.then(ok, function () {}); else ok();
     } catch (e) {}
   }
+  function onGesture() {
+    if (unlocked || !voice) { unlocked = true; return; }
+    unlocked = true;
+    if (bub && bub.classList.contains("on")) { playVoice(); return; }   // Santa is talking right now
+    if (muted) return;
+    try {   // unlock audio for later (needed on iPhone/iPad)
+      voice.muted = true;
+      var pr = voice.play();
+      if (pr && pr.then) pr.then(function () { voice.pause(); voice.currentTime = 0; voice.muted = false; }, function () { voice.muted = false; });
+    } catch (e) {}
+  }
+  ["pointerdown", "keydown", "touchend"].forEach(function (ev) { doc.addEventListener(ev, onGesture, { capture: true, passive: true }); });
+
+  /* ---------- Santa (real sleigh photo, cut out) ---------- */
+  var santa = null, rd = null, bub = null, ready = false;
+  var S = { st: "wait", next: 0, d: 0, L: 1, lut: [], p: [], dir: 1, x: 0, y: 0, rot: 0, ph: 0, nz: [], talk: 0, talked: false };
+  // where Santa's head and the back of the sleigh sit inside the picture (fractions)
+  var HEAD = [.14, .36], TAIL = [.05, .9];
+
   function buildBubble() {
     bub = doc.createElement("div"); bub.className = "xm-bub"; bub.setAttribute("aria-hidden", "true");
     bub.innerHTML = '<b class="xm-ho"><span>Ho</span> <span>ho</span> <span>ho!</span></b>' +
-      '<span class="xm-mc">Merry Christmas! 🎄' + (LOCAL ? "<small>" + LOCAL + "</small>" : "") + "</span>" +
-      '<button type="button" class="xm-snd" tabindex="-1"></button>';
-    var b = bub.querySelector(".xm-snd");
-    function lab() { b.textContent = sound ? "🔊" : "🔈"; b.title = sound ? "Santa's voice: on" : "Hear Santa"; }
-    lab();
-    b.onclick = function (e) {
-      e.stopPropagation(); sound = !sound; try { localStorage.setItem(SKEY, sound ? "1" : "0"); } catch (x) {}
-      lab(); if (sound) speak(); else if (window.speechSynthesis) speechSynthesis.cancel();
-    };
+      '<span class="xm-l2">Merry Christmas</span>' +
+      '<span class="xm-l3">from MantaAlam! 🎄' + (LOCAL ? "<small>" + LOCAL + "</small>" : "") + "</span>";
     body.appendChild(bub);
   }
-  function boxW() { return santa.offsetWidth || (small ? 250 : 380); }
+  function boxW() { return santa.offsetWidth || (small ? 260 : 380); }
   function boxH() { return boxW() * 526 / 760; }
-  // cubic bezier helpers
   function bz(p, t, k) { var u = 1 - t; return u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]; }
   function bzd(p, t, k) { var u = 1 - t; return 3 * u * u * (p[1][k] - p[0][k]) + 6 * u * t * (p[2][k] - p[1][k]) + 3 * t * t * (p[3][k] - p[2][k]); }
-  function newNoise() { S.nz = [rnd(0, 6.28), rnd(0, 6.28), rnd(.006, .011), rnd(.008, .014)]; }
+  // turn a distance travelled into a curve position, so the sleigh keeps a steady speed
+  function tAt(d) {
+    var l = S.lut, i = 1;
+    while (i < l.length && l[i] < d) i++;
+    if (i >= l.length) return 1;
+    var a = l[i - 1], b = l[i];
+    return (i - 1 + (b > a ? (d - a) / (b - a) : 0)) / (l.length - 1);
+  }
 
-  function santaRise() {
-    santa.style.display = "block"; santa.classList.remove("greet");
-    var h = boxH(), top = hdrBottom() + h * .5 + 20;
-    var x0 = rnd(W * .15, W * .85), tx = small ? rnd(W * .38, W * .62) : rnd(W * .28, W * .72), ty = Math.max(top, rnd(H * .34, H * .52));
-    S.p = [[x0, H + h * .7], [x0 + rnd(-.45, .45) * W, H - rnd(.25, .55) * H], [tx + rnd(-.35, .35) * W, ty + rnd(.08, .3) * H], [tx, ty]];
-    S.st = "rise"; S.t = 0; S.dur = rnd(430, 560); S.sc = .92; S.rot = 0; newNoise();
-    S.fx = tx >= x0 ? 1 : -1; S.f = S.fx;
+  function launch() {
+    santa.style.display = "block";
+    var w = boxW(), h = boxH(), dir = Math.random() < .5 ? 1 : -1, p0, p1, p2, p3;
+    p0 = [rnd(-.1, .35) * W, H + h * .6];
+    p3 = Math.random() < .3 ? [rnd(.65, .95) * W, -h * .8] : [W + w * .65, rnd(-.1, .4) * H];
+    p1 = [Math.min(p0[0] + rnd(.05, .3) * W, p3[0] - .2 * W), rnd(.45, .8) * H];   // x only moves forward: no turning round
+    p2 = [clamp(p0[0] + rnd(.5, .85) * (p3[0] - p0[0]), p1[0] + .08 * W, p3[0] - .05 * W), rnd(.2, .6) * H];
+    S.p = [p0, p1, p2, p3];
+    if (dir < 0) S.p.forEach(function (q) { q[0] = W - q[0]; });
+    S.lut = [0]; var px = S.p[0][0], py = S.p[0][1], L = 0;
+    for (var i = 1; i <= 80; i++) { var t = i / 80, x = bz(S.p, t, 0), y = bz(S.p, t, 1); L += Math.hypot(x - px, y - py); S.lut.push(L); px = x; py = y; }
+    S.L = L; S.d = 0; S.dir = dir; S.rot = 0; S.ph = 0; S.talk = 0; S.talked = false; spoke = false;
+    S.v = (small ? clamp(W * .2, 62, 85) : clamp(W * .085, 80, 130)) / 60;   // px per frame
+    S.nz = [rnd(0, 6.28), rnd(0, 6.28), rnd(.0045, .008), rnd(.006, .01)];
+    S.st = "fly";
   }
-  function santaExit() {
-    var w = boxW(), h = boxH(), side = Math.floor(Math.random() * 3), end;
-    if (side === 0) end = [-w * .8, rnd(H * .1, H * .6)];
-    else if (side === 1) end = [W + w * .8, rnd(H * .1, H * .6)];
-    else end = [rnd(W * .1, W * .9), -h];
-    S.p = [[S.x, S.y], [S.x + rnd(-.35, .35) * W, S.y + rnd(-.2, .25) * H], [rnd(W * .15, W * .85), rnd(H * .2, H * .7)], end];
-    S.st = "exit"; S.t = 0; S.dur = rnd(480, 620); newNoise();
+  function land(t) {
+    S.st = "wait"; santa.style.display = "none"; hideBubble();
+    S.next = t + rnd(12000, 20000);
   }
-  function santaHide(t) {
-    S.st = "wait"; santa.style.display = "none"; santa.classList.remove("greet");
-    S.next = t + rnd(24000, 42000);
+  function hideBubble() {
+    if (!bub) return;
+    bub.classList.remove("on", "s2", "s3", "dn");
+    [].forEach.call(bub.querySelectorAll(".xm-ho span"), function (s) { s.classList.remove("p"); });
   }
-  function placeBubble() {
-    var w = boxW() * S.sc, h = boxH() * S.sc;
-    var hx = S.x + (S.f > 0 ? HEAD[0] - .5 : .5 - HEAD[0]) * w, hy = S.y + (HEAD[1] - .5) * h;
-    var bw = bub.offsetWidth, bh = bub.offsetHeight;
-    var left = clamp(hx - bw * .35, 8, W - bw - 8), top = Math.max(hdrBottom() + 8, hy - h * .2 - bh);
+  function offset(fx, fy, w, h) {   // point inside the picture -> screen offset from its centre (follows flip + tilt)
+    var ox = (S.dir > 0 ? fx - .5 : .5 - fx) * w, oy = (fy - .5) * h, r = S.rot * Math.PI / 180;
+    return [ox * Math.cos(r) - oy * Math.sin(r), ox * Math.sin(r) + oy * Math.cos(r)];
+  }
+  function placeBubble(w, h) {
+    var o = offset(HEAD[0], HEAD[1], w, h), hx = S.x + o[0], hy = S.y + o[1];
+    var bw = bub.offsetWidth, bh = bub.offsetHeight, top0 = hdrBottom() + 6;
+    var left = clamp(hx - bw * (S.dir > 0 ? .3 : .7), 8, W - bw - 8), top = hy - h * .16 - bh;
+    if (top < top0) S.below = true;   // no room above Santa any more: move the bubble under the sleigh (and keep it there)
+    if (S.below) top = S.y + h * .52 + 16;
+    bub.classList.toggle("dn", !!S.below);
+    top = clamp(top, top0, H - bh - 70);
     bub.style.setProperty("--tx", clamp(hx - left, 22, bw - 22).toFixed(0) + "px");
     bub.style.left = left.toFixed(1) + "px"; bub.style.top = top.toFixed(1) + "px";
   }
   function santaStep(t, dt) {
-    if (S.st === "wait") { if (ready && t > S.next) santaRise(); return; }
-    S.t += dt;
-    var w = boxW(), h = boxH(), shake = 0;
-    if (S.st !== "greet") {
-      var p = Math.min(S.t / S.dur, 1), e = ease(p);
-      var wob = Math.min(p, 1 - p) * 2;   // no wobble at the very start and end
-      S.x = bz(S.p, e, 0) + Math.sin(S.t * S.nz[2] * 6.28 + S.nz[0]) * 22 * wob;
-      S.y = bz(S.p, e, 1) + Math.sin(S.t * S.nz[3] * 6.28 + S.nz[1]) * 16 * wob;
-      var vx = bzd(S.p, e, 0), vy = bzd(S.p, e, 1);
-      if (Math.abs(vx) > 40) S.fx = vx > 0 ? 1 : -1;
-      var ang = Math.atan2(vy, Math.abs(vx) + 1) * 57.3 * .3;
-      S.rot += (clamp(ang, -14, 14) * S.fx - S.rot) * .05 * dt;
-      S.sc += ((S.st === "rise" ? .92 + .08 * e : 1 - .15 * e) - S.sc) * .05 * dt;
-      if (Math.random() < .8 * dt) {
-        var tw = w * S.sc, th = h * S.sc;
-        sparks.push({ x: S.x + (S.f > 0 ? TAIL[0] - .5 : .5 - TAIL[0]) * tw, y: S.y + (TAIL[1] - .5) * th + rnd(-8, 8), l: 1, v: rnd(.1, .7), d: rnd(-.4, .4) });
-      }
-      if (p >= 1) {
-        if (S.st === "rise") { S.st = "greet"; S.t = 0; S.gx = S.x; S.gy = S.y; S.fx = S.x < W / 2 ? 1 : -1; santa.classList.add("greet"); }
-        else { santaHide(t); return; }
-      }
-    } else {
-      // greet: come closer, turn to the guest, laugh and wish Merry Christmas
-      var g = S.t, hos = bub.querySelectorAll(".xm-ho span");
-      S.sc += (1.14 - S.sc) * .04 * dt;
-      S.rot += (0 - S.rot) * .06 * dt;
-      S.x = S.gx + Math.sin(g * .035) * 6; S.y = S.gy + Math.sin(g * .05) * 9;
-      if (g > 28 && !bub.classList.contains("on")) { placeBubble(); bub.classList.add("on"); if (sound && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) speak(); }
-      for (var i = 0; i < 3; i++) if (g > 36 + i * 20 && !hos[i].classList.contains("p")) hos[i].classList.add("p");
-      for (var j = 0; j < 3; j++) { var d = g - (36 + j * 20); if (d > 0 && d < 18) shake = Math.sin(d * 1.1) * 4 * (1 - d / 18); }
-      if (g > 100) bub.classList.add("mc");
-      if (bub.classList.contains("on")) placeBubble();
-      if (Math.random() < .25 * dt) sparks.push({ x: S.x + rnd(-w * .5, w * .5), y: S.y + rnd(-h * .4, h * .4), l: 1, v: rnd(-.3, .3), d: rnd(-.3, .3) });
-      if (g > 330) {
-        bub.classList.remove("on", "mc"); for (var k = 0; k < 3; k++) hos[k].classList.remove("p");
-        santa.classList.remove("greet"); santaExit();
-      }
+    if (S.st === "wait") { if (ready && t > S.next) launch(); return; }
+    var w = boxW(), h = boxH();
+    S.d += S.v * dt;
+    var tt = tAt(S.d), wob = Math.min(tt, 1 - tt) * 2;
+    S.x = bz(S.p, tt, 0) + Math.sin(S.d * S.nz[2] + S.nz[0]) * 10 * wob;
+    S.y = bz(S.p, tt, 1) + Math.sin(S.d * S.nz[3] + S.nz[1]) * 12 * wob;
+    var vx = bzd(S.p, tt, 0), vy = bzd(S.p, tt, 1);
+    var ang = (S.dir > 0 ? Math.atan2(vy, vx) : -Math.atan2(vy, -vx)) * 57.3 * .55;
+    S.rot += (clamp(ang, -17, 17) - S.rot) * .04 * dt;
+    // reindeer gallop: bounding up and down, pitching around the reins; the sleigh sways behind
+    S.ph += .15 * dt;
+    var amp = small ? 2.2 : 3.2, g = Math.sin(S.ph);
+    rd.style.transform = "translate(" + (Math.cos(S.ph) * amp * .4).toFixed(2) + "px," + (-Math.abs(g) * amp * 1.4 + amp * .7).toFixed(2) + "px) rotate(" + (Math.cos(S.ph) * 1.5).toFixed(2) + "deg)";
+    var sway = Math.sin(S.ph * .5 - 1) * amp * .5;
+    santa.style.transform = "translate(" + (S.x - w / 2).toFixed(1) + "px," + (S.y - h / 2 + sway).toFixed(1) + "px) rotate(" + S.rot.toFixed(2) + "deg) scale(" + S.dir + ",1)";
+    // golden trail from the back of the sleigh
+    if (Math.random() < .8 * dt) {
+      var o = offset(TAIL[0], TAIL[1], w, h);
+      sparks.push({ x: S.x + o[0], y: S.y + o[1] + rnd(-8, 8), l: 1, v: rnd(.1, .7), d: rnd(-.4, .4) });
     }
-    // smooth turn-around when the direction changes (looks like the sleigh swinging round)
-    S.f += (S.fx - S.f) * .045 * dt;
-    if (Math.abs(S.f) < .04) S.f = S.fx * .04;
-    santa.style.transform = "translate(" + (S.x - w / 2).toFixed(1) + "px," + (S.y - h / 2).toFixed(1) + "px) rotate(" + (S.rot + shake).toFixed(2) + "deg) scale(" + (S.sc * S.f).toFixed(3) + "," + S.sc.toFixed(3) + ")";
+    // Santa talks once he is well inside the screen
+    var o2 = offset(HEAD[0], HEAD[1], w, h), hx = S.x + o2[0], hy = S.y + o2[1], top0 = hdrBottom();
+    if (!S.talked && tt > .12 && hx > 40 && hx < W - 40 && hy > top0 + 60 && hy < H - 120) {
+      S.talked = true; S.talk = t; S.below = false; bub.classList.add("on"); playVoice();
+    }
+    if (S.talk) {
+      var e = (t - S.talk) / 1000, hos = bub.querySelectorAll(".xm-ho span");
+      for (var i = 0; i < 3; i++) if (e > .05 + i * .3 && !hos[i].classList.contains("p")) hos[i].classList.add("p");
+      if (e > 1.4) bub.classList.add("s2");
+      if (e > 2.9) bub.classList.add("s3");
+      if (e > 5.6) { hideBubble(); S.talk = 0; }
+      else placeBubble(w, h);
+    }
+    if (tt >= 1) land(t);
   }
 
   /* ---------- balloons ---------- */
@@ -304,9 +332,13 @@
       var n = Math.round(Math.min(small ? 42 : 90, W / (small ? 9 : 14)));
       for (var i = 0; i < n; i++) flakes.push(newFlake(false));
       santa = doc.createElement("div"); santa.className = "xm-santa"; santa.setAttribute("aria-hidden", "true");
-      simg = new Image(); simg.alt = ""; simg.width = 760; simg.height = 526; simg.decoding = "async";
-      simg.onload = function () { ready = true; }; simg.src = "santa-sleigh.webp?v=1";
-      santa.appendChild(simg); body.appendChild(santa); buildBubble();
+      var src = "santa-sleigh.webp?v=1";
+      santa.innerHTML = '<img class="xm-sl" alt="" width="760" height="526" decoding="async" src="' + src + '">' +
+        '<img class="xm-rd" alt="" width="760" height="526" decoding="async" src="' + src + '">';
+      rd = santa.querySelector(".xm-rd");
+      santa.querySelector(".xm-sl").onload = function () { ready = true; };
+      body.appendChild(santa); buildBubble();
+      voice = new Audio(); voice.preload = "auto"; voice.src = "santa-voice.mp3?v=1";
     }
     cv.style.display = "block"; running = true; last = 0;
     S.st = "wait"; S.next = performance.now() + 3000; bNext = performance.now() + 1200;
@@ -315,23 +347,33 @@
   function stop() {
     running = false; cancelAnimationFrame(raf);
     if (cv) cv.style.display = "none";
-    if (santa) { santa.style.display = "none"; santa.classList.remove("greet"); S.st = "wait"; }
-    if (bub) { bub.classList.remove("on", "mc"); [].forEach.call(bub.querySelectorAll(".xm-ho span"), function (s) { s.classList.remove("p"); }); }
-    if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
+    if (santa) { santa.style.display = "none"; S.st = "wait"; }
+    hideBubble();
+    if (voice) try { voice.pause(); } catch (e) {}
     balloons.forEach(function (b) { b.el.remove(); }); balloons = []; sparks = [];
   }
 
-  /* ---------- on/off button ---------- */
-  var tg = doc.createElement("button");
-  tg.type = "button"; tg.className = "xm-tg"; tg.textContent = "❄";
-  function label() { tg.classList.toggle("off", off); tg.setAttribute("aria-label", off ? "Turn Christmas effects on" : "Turn Christmas effects off"); tg.title = tg.getAttribute("aria-label"); }
+  /* ---------- buttons: effects on/off and Santa's voice on/off ---------- */
+  var tg = doc.createElement("button"), sd = doc.createElement("button");
+  tg.type = sd.type = "button"; tg.className = "xm-tg"; tg.textContent = "❄"; sd.className = "xm-sd";
+  function label() {
+    tg.classList.toggle("off", off); tg.setAttribute("aria-label", off ? "Turn Christmas effects on" : "Turn Christmas effects off"); tg.title = tg.getAttribute("aria-label");
+    sd.textContent = muted ? "🔇" : "🔊"; sd.setAttribute("aria-label", muted ? "Turn Santa's voice on" : "Mute Santa's voice"); sd.title = sd.getAttribute("aria-label");
+    sd.style.display = off || still ? "none" : "";
+  }
   tg.onclick = function () {
     off = !off; try { localStorage.setItem(KEY, off ? "1" : "0"); } catch (e) {}
     label();
     if (off) { stop(); if (lights) lights.style.display = "none"; }
     else { if (lights) lights.style.display = ""; else buildLights(); start(); }
   };
-  label(); body.appendChild(tg);
+  sd.onclick = function () {
+    muted = !muted; try { localStorage.setItem(MKEY, muted ? "1" : "0"); } catch (e) {}
+    label();
+    if (muted) { if (voice) try { voice.pause(); } catch (e) {} }
+    else if (bub && bub.classList.contains("on")) { spoke = false; try { sessionStorage.removeItem(VKEY); } catch (e) {} playVoice(); }
+  };
+  label(); body.appendChild(tg); body.appendChild(sd);
 
   if (!off) { buildLights(); start(); }
   window.addEventListener("resize", function () { small = window.innerWidth < 700; size(); placeLights(); }, { passive: true });
