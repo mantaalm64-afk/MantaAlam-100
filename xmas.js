@@ -2,7 +2,7 @@
    Runs only from 1 Dec to 8 Jan (Cairo time). Visitors can switch it off (❄ button).
    Santa's sleigh rises from the bottom and flies straight across on a gentle random
    curve until it leaves the screen, then comes back later on a new path. The reindeer
-   gallop, and Santa says "Ho ho ho! Merry Christmas from MantaAlam!" (santa-voice.mp3).
+   gallop, and Santa's speech bubble says "Ho ho ho! Merry Christmas from MantaAlam!" (no sound).
    Browsers only allow sound after the guest has touched the page once, so Santa speaks
    right on that first touch (flying in if he isn't already) and by himself after that;
    the 🔊 button mutes it.
@@ -178,7 +178,6 @@
       if (pr && pr.then) pr.then(done, function () { voice.muted = false; unlocking = false; }); else done();
     } catch (e) { unlocking = false; }
   }
-  ["pointerup", "touchend", "click", "keydown"].forEach(function (ev) { doc.addEventListener(ev, onGesture, { capture: true, passive: true }); });
 
   /* ---------- Santa (real sleigh photo, cut out) ---------- */
   var santa = null, rd = null, bub = null, ready = false;
@@ -352,7 +351,6 @@
       rd = santa.querySelector(".xm-rd");
       santa.querySelector(".xm-sl").onload = function () { ready = true; };
       body.appendChild(santa); buildBubble();
-      voice = new Audio(); voice.preload = "none"; voice.src = "santa-voice.mp3?v=1";
     }
     cv.style.display = "block"; running = true; last = 0;
     S.st = "wait"; S.next = performance.now() + 3000; bNext = performance.now() + 1200;
@@ -390,7 +388,7 @@
     if (muted) { if (voice) try { voice.pause(); } catch (e) {} }
     else if (bub && bub.classList.contains("on")) { spoke = false; try { sessionStorage.removeItem(VKEY); } catch (e) {} playVoice(); }
   };
-  label(); body.appendChild(tg); body.appendChild(sd);
+  label(); body.appendChild(tg);   // Santa's voice is switched off: no speaker button
 
   if (!off) { buildLights(); start(); }
   window.addEventListener("resize", function () { small = window.innerWidth < 700; size(); placeLights(); }, { passive: true });

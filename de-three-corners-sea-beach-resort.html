@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; media-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-site-verification" content="PEG4fxLk6vFHeMy9wLyqo-OFYCGmk1-qOljq_MayWxk" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -403,7 +403,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
     </ul>
   </div>
 </footer>
-<script src="site.js?v=2" defer></script>
+<script src="site.js?v=3" defer></script>
 <script>(function(){var de=document.documentElement;function cl(d){if(d&&d.open)d.close();}document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var b=t.closest("[data-dlg]");if(b){var d=document.getElementById(b.getAttribute("data-dlg"));if(d&&d.showModal){e.preventDefault();d.showModal();de.classList.add("dlg-open");}return;}if(t.closest(".tp-x")){cl(t.closest("dialog"));return;}var a=t.closest("dialog.tp a");if(a)cl(a.closest("dialog"));});var ds=document.querySelectorAll("dialog.tp");for(var i=0;i<ds.length;i++){ds[i].addEventListener("close",function(){de.classList.remove("dlg-open");});ds[i].addEventListener("click",function(e){if(e.target===this)this.close();});}})();</script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; media-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-site-verification" content="PEG4fxLk6vFHeMy9wLyqo-OFYCGmk1-qOljq_MayWxk" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -408,7 +408,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
     <div class="day-grid">
       <div>
         <ol class="steps">
-          <li><h3>Ophalen bij je hotel</h3><p>Vroeg in de ochtend, rechtstreeks vanaf je hotel. Geen omwegen om andere groepen op te halen.</p></li>
+          <li><h3>Ophalen bij je hotel</h3><p>Vroeg in de ochtend bij je hotel. Gasten uit een paar hotels in de buurt kunnen het busje delen; je exacte ophaaltijd krijg je de avond ervoor via WhatsApp.</p></li>
           <li><h3>Marsa Igla</h3><p>Een beschutte baai met zeegras waar groene zeeschildpadden komen eten. Op geluksdagen ook een doejong.</p></li>
           <li><h3>Sharm El Luli</h3><p>Wit zand en turquoise water in nationaal park Wadi El Gemal, met koraal op een paar passen van het strand.</p></li>
           <li><h3>Lunch in Marsa Tondoba</h3><p>Traditioneel Egyptisch eten, vers bereid in een bedoeïenenrestaurant pal aan zee.</p></li>
@@ -642,9 +642,7 @@ q(".bk-edit").addEventListener("click",function(){done.hidden=true;f.hidden=fals
   <a class="btn btn-wa btn-icon" href="https://wa.me/201141488101?text=Hoi%20Meko%21%20%5BWEB%5D%20Ik%20heb%20interesse%20in%3A%20Snorkeldag%20%28Marsa%20Igla%2C%20Sharm%20El%20Luli%29.%0AMijn%20hotel%3A%20%0ADatum%3A%20%0AVolwassenen%20%2F%20kinderen%3A%20%0AMijn%20zwemniveau%3A%20zeker%20%2F%20OK%20%2F%20niet%20sterk" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
 </div>
 
-<script src="coupon.js?v=2" defer></script>
-<script src="exit.js?v=4" defer></script>
-<script src="site.js?v=2" defer></script>
+<script src="site.js?v=3" defer></script>
 <script>(function(){var de=document.documentElement;function cl(d){if(d&&d.open)d.close();}document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var b=t.closest("[data-dlg]");if(b){var d=document.getElementById(b.getAttribute("data-dlg"));if(d&&d.showModal){e.preventDefault();d.showModal();de.classList.add("dlg-open");}return;}if(t.closest(".tp-x")){cl(t.closest("dialog"));return;}var a=t.closest("dialog.tp a");if(a)cl(a.closest("dialog"));});var ds=document.querySelectorAll("dialog.tp");for(var i=0;i<ds.length;i++){ds[i].addEventListener("close",function(){de.classList.remove("dlg-open");});ds[i].addEventListener("click",function(e){if(e.target===this)this.close();});}})();</script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".more-btn");if(!b)return;var t=b.previousElementSibling;if(t)t.classList.remove("cl");b.remove();});</script>
 </body>
