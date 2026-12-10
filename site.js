@@ -81,7 +81,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
 
 // Christmas effects (snow, Santa, balloons, lights), loaded after the page is ready
 (function () {
-  function go() { var s = document.createElement("script"); s.src = "xmas.js?v=5"; document.head.appendChild(s); }
+  function go() { var s = document.createElement("script"); s.src = "xmas.js?v=6"; document.head.appendChild(s); }
   if (document.readyState === "complete") setTimeout(go, 300);
   else window.addEventListener("load", function () { setTimeout(go, 300); });
 })();
@@ -95,4 +95,31 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
   st.textContent = "@media(max-width:899px){html.hero-cta .dl-card,html.hero-cta .dl-mini,html.hero-cta .xm-tg,html.hero-cta .xm-sd{opacity:0!important;visibility:hidden!important;pointer-events:none!important}}";
   document.head.appendChild(st);
   new IntersectionObserver(function (e) { de.classList.toggle("hero-cta", e[0].isIntersecting); }).observe(c);
+})();
+
+// Cookie-free visitor counts (GoatCounter): page views + WhatsApp clicks.
+// No cookies, no personal data, no third-party script. Set GC to the
+// GoatCounter site code (https://CODE.goatcounter.com) to switch it on.
+(function () {
+  var GC = "";
+  if (!GC || /localhost|127\.0\.0\.1|\.test$/.test(location.hostname)) return;
+  var END = "https://" + GC + ".goatcounter.com/count";
+  function send(p, t, ev) {
+    var q = "?p=" + encodeURIComponent(p) + "&t=" + encodeURIComponent(t || document.title) +
+      (ev ? "&e=true" : "&r=" + encodeURIComponent(document.referrer || "")) +
+      "&s=" + encodeURIComponent(screen.width + "," + screen.height + "," + (window.devicePixelRatio || 1)) + "&rnd=" + Math.random().toString(36).slice(2);
+    try { if (navigator.sendBeacon && navigator.sendBeacon(END + q)) return; } catch (e) {}
+    var i = new Image(); i.src = END + q;
+  }
+  send(location.pathname);
+  var page = location.pathname;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (a) send("whatsapp-link", page, true);
+  }, true);
+  var wo = window.open;   // booking and taxi forms open WhatsApp with window.open
+  window.open = function (u) {
+    if (typeof u === "string" && u.indexOf("wa.me/") > -1) send("whatsapp-booking-form", page, true);
+    return wo.apply(window, arguments);
+  };
 })();
