@@ -73,6 +73,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
 
 // Last-minute deals button (reads deals.txt; hidden when there are none)
 (function () {
+  if (document.querySelector(".legal")) return;
   var s = document.createElement("script");
   s.src = "deals.js?v=2"; s.defer = true;
   document.head.appendChild(s);
@@ -83,4 +84,15 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
   function go() { var s = document.createElement("script"); s.src = "xmas.js?v=5"; document.head.appendChild(s); }
   if (document.readyState === "complete") setTimeout(go, 300);
   else window.addEventListener("load", function () { setTimeout(go, 300); });
+})();
+
+// Phones: keep floating extras (deals card, Christmas buttons) off the screen
+// while the hero booking buttons are visible, so nothing covers them.
+(function () {
+  var c = document.querySelector(".hero-ctas"), de = document.documentElement;
+  if (!c || !("IntersectionObserver" in window)) return;
+  var st = document.createElement("style");
+  st.textContent = "@media(max-width:899px){html.hero-cta .dl-card,html.hero-cta .dl-mini,html.hero-cta .xm-tg,html.hero-cta .xm-sd{opacity:0!important;visibility:hidden!important;pointer-events:none!important}}";
+  document.head.appendChild(st);
+  new IntersectionObserver(function (e) { de.classList.toggle("hero-cta", e[0].isIntersecting); }).observe(c);
 })();
