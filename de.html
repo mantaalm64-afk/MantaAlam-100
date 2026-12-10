@@ -490,7 +490,7 @@ var url="",sel0=document.getElementById("bkTrip"),adI=document.getElementById("b
 function upd(){var o=sel0.options[sel0.selectedIndex];if(swF)swF.hidden=!o.hasAttribute("data-sw");adI.setCustomValidity("");}
 sel0.addEventListener("change",upd);adI.addEventListener("input",function(){adI.setCustomValidity("");});kdI.addEventListener("input",function(){adI.setCustomValidity("");});
 function pick(id){for(var i=0;i<sel0.options.length;i++){if(sel0.options[i].getAttribute("data-id")===id){sel0.selectedIndex=i;upd();return true;}}return false;}
-try{var pq=new URLSearchParams(location.search).get("trip");if(pq)pick(pq);}catch(e){}
+try{var pq=new URLSearchParams(location.search).get("trip");if(pq)pick(pq);}catch(e){}function hk(){var m=/^#book-([a-z-]+)$/.exec(location.hash);if(!m)return;if(pick(m[1])&&f.hidden){done.hidden=true;f.hidden=false;}var b=document.getElementById("book");if(b)b.scrollIntoView();}hk();window.addEventListener("hashchange",hk);
 document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("[data-pick]"):null;if(a&&pick(a.getAttribute("data-pick"))&&f.hidden){done.hidden=true;f.hidden=false;}});upd();
 function v(i){return document.getElementById(i).value.trim();}
 function q(s){return done.querySelector(s);}
