@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-site-verification" content="PEG4fxLk6vFHeMy9wLyqo-OFYCGmk1-qOljq_MayWxk" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -33,9 +33,8 @@
 <link rel="icon" href="logo.png">
 <link rel="preload" as="image" href="sphinx-khafre-pyramid-giza.webp" fetchpriority="high">
 <link rel="apple-touch-icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=1">
 <style>
 :root{
   --navy:#0C2C42; --ocean:#14628C; --teal:#1E9E93; --coral:#E9705E;
@@ -430,11 +429,12 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
       <li><a href="three-corners-sea-beach-resort.html">Excursions from The Three Corners Sea Beach Resort</a></li>
       <li>Marsa Alam, Red Sea, Egypt</li>
       <li>© 2026 MantaAlam</li>
+      <li class="f-legal"><a href="legal-notice-privacy.html">Legal notice &amp; privacy</a></li>
       <li class="f-about"><a href="about-mantaalam-marsa-alam.html">About MantaAlam: who we are</a></li>
       <li class="langs"><a href="luxor-or-cairo-from-marsa-alam.html" hreflang="en" aria-current="page">English</a> <a href="luxor-oder-kairo-ab-marsa-alam.html" hreflang="de">Deutsch</a> <a href="luxor-o-cairo-da-marsa-alam.html" hreflang="it">Italiano</a> <a href="luksor-czy-kair-z-marsa-alam.html" hreflang="pl">Polski</a> <a href="luxor-nebo-kahira-z-marsa-alam.html" hreflang="cs">Čeština</a></li>
     </ul>
   </div>
 </footer>
-<script src="site.js" defer></script>
+<script src="site.js?v=2" defer></script>
 </body>
 </html>

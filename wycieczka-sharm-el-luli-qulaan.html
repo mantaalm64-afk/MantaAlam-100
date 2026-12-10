@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-site-verification" content="PEG4fxLk6vFHeMy9wLyqo-OFYCGmk1-qOljq_MayWxk" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -31,9 +31,8 @@
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preload" as="image" href="qulaan-mangroves-turquoise-lagoon.webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=1">
 <style>
 :root{
   --navy:#0C2C42; --ocean:#14628C; --teal:#1E9E93; --coral:#E9705E;
@@ -340,7 +339,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
   <h2>Co jest w cenie</h2><p class="tp-note">Co jest w cenie, potwierdzimy na WhatsAppie przed płatnością.</p>
   <h2>Warto wiedzieć</h2><ul class="tp-tips"><li>Weź strój kąpielowy, ręcznik, krem z filtrem bezpieczny dla rafy i kapelusz.</li></ul>
   <p class="tr-note">Ceny za osobę. Wycieczki grupowe odbywają się przy minimum 6 uczestnikach. Jeśli w Twoim terminie nie ma grupy, możesz pojechać prywatnie – cenę potwierdzimy na WhatsAppie. Ceny obowiązują przy odbiorze z Port Ghalib i pobliskich hoteli; o inne miejsca po prostu zapytaj. Dzieci: poniżej 5 lat gratis, 5–11 lat połowa ceny, od 12 lat cena dla dorosłych.</p>
-  <section class="tpg-revs"><h2>Co napisali goście</h2><p class="g-score"><a href="https://maps.app.goo.gl/S1Ef3LDHTmreBn1dA" target="_blank" rel="noopener"><span class="g-stars">★★★★★</span> <b>5,0 w Google</b> <span>· 40 opinie</span></a></p><div class="revs"><figure class="rev"><q lang="de">Gestern schnorcheln mit Meko in Marsa Assalaya und Sharm el Luli 🍀😊❤️🪸🐠🌞🐟</q><p class="tr"><b>Tłumaczenie:</b> Wczoraj nurkowanie z Meko w Marsa Assalaya i Sharm el Luli — absolutnie magiczne!</p><figcaption class="who">Petra Seemann <span>🇩🇪 Niemcy</span></figcaption></figure><figure class="rev"><q lang="fr">Magnifique journée 😍 le rêve éveillé. Merci a l&#x27;équipe de Meko pour tous 😊</q><p class="tr"><b>Tłumaczenie:</b> Wspaniały dzień — spełnione marzenie. Dziękuję zespołowi Meko za wszystko!</p><figcaption class="who">Sylvie Van De Velde <span>🇧🇪 Belgia</span></figcaption></figure><figure class="rev"><q lang="de">Vielen Dank für den Super Tagesausflug heute... Es war grandios.....</q><p class="tr"><b>Tłumaczenie:</b> Wielkie dzięki za niesamowitą wycieczkę dzienną... Było wspaniale.....</p><figcaption class="who">Udo Bleck <span>🇩🇪 Niemcy</span></figcaption></figure></div></section>
+  <section class="tpg-revs"><h2>Co napisali goście</h2><p class="g-score"><a href="https://maps.app.goo.gl/S1Ef3LDHTmreBn1dA" target="_blank" rel="noopener"><span class="g-stars">★★★★★</span> <b>5,0 w Google</b> <span>· 40 opinie</span></a></p><div class="revs"><figure class="rev"><q lang="de">Gestern schnorcheln mit Meko in Marsa Assalaya und Sharm el Luli 🍀😊❤️🪸🐠🌞🐟</q><p class="tr"><b>Tłumaczenie:</b> Wczoraj snorkeling z Meko w Marsa Assalaya i Sharm el Luli</p><figcaption class="who">Petra Seemann <span>🇩🇪 Niemcy</span></figcaption></figure><figure class="rev"><q lang="fr">Magnifique journée 😍 le rêve éveillé. Merci a l&#x27;équipe de Meko pour tous 😊</q><p class="tr"><b>Tłumaczenie:</b> Wspaniały dzień — spełnione marzenie. Dziękuję zespołowi Meko za wszystko!</p><figcaption class="who">Sylvie Van De Velde <span>🇧🇪 Belgia</span></figcaption></figure><figure class="rev"><q lang="de">Vielen Dank für den Super Tagesausflug heute... Es war grandios.....</q><p class="tr"><b>Tłumaczenie:</b> Wielkie dzięki za niesamowitą wycieczkę dzienną... Było wspaniale.....</p><figcaption class="who">Udo Bleck <span>🇩🇪 Niemcy</span></figcaption></figure></div></section>
   <h2>Najczęściej zadawane pytania</h2>
   <div class="faq-list"><details><summary>Gdzie leżą Sharm El Luli i Qulaan?</summary><p>Oba miejsca leżą w Parku Narodowym Wadi El Gemal, na południe od Marsa Alam wzdłuż wybrzeża.</p></details><details><summary>Czy w Sharm El Luli można snorkelować?</summary><p>Tak, weź maskę: koralowce zaczynają się blisko plaży. Jeśli chcesz snorkelować z przewodnikiem i żółwiami, zobacz nasz dzień snorkelingu.</p></details><details><summary>Co zabrać?</summary><p>Strój kąpielowy, ręcznik, krem z filtrem bezpieczny dla rafy i kapelusz.</p></details><details><summary>Co jest w cenie?</summary><p>Co dokładnie jest w cenie, potwierdzimy na WhatsAppie przed płatnością.</p></details></div>
   <div class="ctabox" id="tpgEnd"><h2>Gotowi na ten dzień?</h2><p>Wyślij nam nazwę hotelu i datę – zwykle odpowiadamy w ciągu 2 godzin.</p><div class="tpg-cta"><a class="btn btn-book" href="pl.html?trip=luli-qulaan#book">Zarezerwuj tę wycieczkę</a><a class="btn btn-wa" href="https://wa.me/201141488101?text=Cze%C5%9B%C4%87%20Meko%21%20%5BWEB%5D%20Interesuje%20mnie%3A%20Sharm%20El%20Luli%20i%20Qulaan." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></div></div>
@@ -375,6 +374,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
       <li><a href="pl-three-corners-sea-beach-resort.html">Wycieczki z The Three Corners Sea Beach Resort</a></li>
       <li>Marsa Alam, Red Sea, Egypt</li>
       <li>© 2026 MantaAlam</li>
+      <li class="f-legal"><a href="informacje-prawne-prywatnosc.html">Informacje prawne i prywatność</a></li>
       <li class="f-about"><a href="o-nas-mantaalam-marsa-alam.html">O nas: MantaAlam</a></li>
       <li class="langs"><a href="sharm-el-luli-qulaan-trip-marsa-alam.html" hreflang="en">English</a> <a href="sharm-el-luli-qulaan-ausflug.html" hreflang="de">Deutsch</a> <a href="escursione-sharm-el-luli-qulaan.html" hreflang="it">Italiano</a> <a href="wycieczka-sharm-el-luli-qulaan.html" hreflang="pl" aria-current="page">Polski</a> <a href="vylet-sharm-el-luli-qulaan.html" hreflang="cs">Čeština</a></li>
     </ul>
@@ -383,7 +383,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
 <div class="sticky" id="sticky"><div class="sp"><span>€65</span> <small>za osobę</small></div><a class="btn btn-book" href="pl.html?trip=luli-qulaan#book">Rezerwuj</a><a class="btn btn-wa btn-icon" href="https://wa.me/201141488101?text=Cze%C5%9B%C4%87%20Meko%21%20%5BWEB%5D%20Interesuje%20mnie%3A%20Sharm%20El%20Luli%20i%20Qulaan." target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a></div>
 <dialog class="lb" id="lb" aria-label="Photo"><button type="button" class="lb-x" aria-label="Close">×</button><button type="button" class="lb-p" aria-label="Previous">‹</button><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><p></p><button type="button" class="lb-n" aria-label="Next">›</button></dialog><script>(function(){var d=document.getElementById("lb");if(!d||!d.showModal)return;var im=d.querySelector("img"),cp=d.querySelector("p"),A=[].slice.call(document.querySelectorAll(".trip-pg .tp-gal img")),i=0,sx=0;function show(k){i=(k+A.length)%A.length;im.src=A[i].src;im.alt=A[i].alt;cp.textContent=A[i].alt;}A.forEach(function(x,k){x.addEventListener("click",function(){show(k);d.showModal();});});d.querySelector(".lb-x").onclick=function(){d.close();};d.querySelector(".lb-p").onclick=function(){show(i-1);};d.querySelector(".lb-n").onclick=function(){show(i+1);};d.addEventListener("click",function(e){if(e.target===d)d.close();});d.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;},{passive:true});d.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(dx<0?i+1:i-1);});document.addEventListener("keydown",function(e){if(!d.open)return;if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1);});})();</script>
 <script src="exit.js?v=4" defer></script>
-<script src="site.js" defer></script>
+<script src="site.js?v=2" defer></script>
 <script>(function(){var s=document.getElementById("sticky"),a=document.querySelector(".tpg-box"),b=document.getElementById("tpgEnd");if(!s||!a||!b)return;function f(){var p=a.getBoundingClientRect().bottom<0,e=b.getBoundingClientRect().top<innerHeight;s.classList.toggle("on",p&&!e);}addEventListener("scroll",f,{passive:true});f();})();</script>
 </body>
 </html>
