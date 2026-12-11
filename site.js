@@ -125,3 +125,14 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
     return wo.apply(window, arguments);
   };
 })();
+
+// Rampify (cookie-free): count booking actions as conversions.
+// WhatsApp links -> "booking_whatsapp"; the booking and taxi forms' send buttons -> "booking".
+(function () {
+  function conv(label) { try { if (window.rampify && window.rampify.trackConversion) window.rampify.trackConversion({ label: label }); } catch (e) {} }
+  document.addEventListener("click", function (e) {
+    if (!e.target || !e.target.closest) return;
+    if (e.target.closest(".bk-again, #tbSend")) { conv("booking"); return; }
+    if (e.target.closest('a[href*="wa.me/"]')) conv("booking_whatsapp");
+  }, true);
+})();
