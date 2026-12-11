@@ -79,6 +79,13 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
   document.head.appendChild(s);
 })();
 
+// "Before you go" offer for visitors who started booking but are leaving (stay.js; off until an offer is picked there)
+(function () {
+  var s = document.createElement("script");
+  s.src = "stay.js?v=1"; s.defer = true;
+  document.head.appendChild(s);
+})();
+
 // Christmas effects (snow, Santa, balloons, lights), loaded after the page is ready
 (function () {
   function go() { var s = document.createElement("script"); s.src = "xmas.js?v=6"; document.head.appendChild(s); }
@@ -113,6 +120,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
   }
   send(location.pathname);
   var page = location.pathname;
+  window.maCount = function (name) { send(name, page, true); };   // used by stay.js (offer shown / claimed)
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
     if (a) send("whatsapp-link", page, true);
