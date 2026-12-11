@@ -17,7 +17,8 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
   if (fb && GOOGLE_REVIEW_URL && SHOW_GOOGLE_LINK) {
     var GTXT = { en: "See on Google", de: "Auf Google ansehen", it: "Vedi su Google",
                  pl: "Zobacz w Google", cs: "Zobrazit na Google",
-                 fr: "Voir sur Google", nl: "Bekijk op Google" };
+                 fr: "Voir sur Google", nl: "Bekijk op Google",
+                 ru: "Смотреть в Google", uk: "Переглянути в Google" };
     var gl = document.createElement("a");
     gl.className = "fb-link";
     gl.href = GOOGLE_REVIEW_URL;
@@ -38,7 +39,8 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
   var MSG = {
     en: "View this page in English", de: "Diese Seite auf Deutsch ansehen",
     it: "Vedi questa pagina in italiano", pl: "Zobacz tę stronę po polsku", cs: "Zobrazit stránku v češtině",
-    fr: "Voir cette page en français", nl: "Bekijk deze pagina in het Nederlands"
+    fr: "Voir cette page en français", nl: "Bekijk deze pagina in het Nederlands",
+    ru: "Открыть страницу на русском", uk: "Відкрити сторінку українською"
   };
   var page = document.documentElement.lang;
   var dismissed = false;
@@ -75,13 +77,13 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
 (function () {
   if (document.querySelector(".legal")) return;
   var s = document.createElement("script");
-  s.src = "deals.js?v=2"; s.defer = true;
+  s.src = "deals.js?v=3"; s.defer = true;
   document.head.appendChild(s);
 })();
 
 // Christmas effects (snow, Santa, balloons, lights), loaded after the page is ready
 (function () {
-  function go() { var s = document.createElement("script"); s.src = "xmas.js?v=6"; document.head.appendChild(s); }
+  function go() { var s = document.createElement("script"); s.src = "xmas.js?v=7"; document.head.appendChild(s); }
   if (document.readyState === "complete") setTimeout(go, 300);
   else window.addEventListener("load", function () { setTimeout(go, 300); });
 })();

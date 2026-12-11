@@ -23,7 +23,7 @@
   var doc = document, body = doc.body, W = 0, H = 0, DPR = 1;   // snow canvas at 1x: much lighter on phones
   var small = window.innerWidth < 700;
   var lang = (doc.documentElement.lang || "en").slice(0, 2);
-  var LOCAL = { de: "Frohe Weihnachten!", it: "Buon Natale!", pl: "Wesołych Świąt!", cs: "Veselé Vánoce!", fr: "Joyeux Noël !", nl: "Vrolijk kerstfeest!" }[lang] || "";
+  var LOCAL = { de: "Frohe Weihnachten!", it: "Buon Natale!", pl: "Wesołych Świąt!", cs: "Veselé Vánoce!", fr: "Joyeux Noël !", nl: "Vrolijk kerstfeest!", ru: "С Новым годом и Рождеством!", uk: "З Різдвом і Новим роком!" }[lang] || "";
 
   // the picture is split along this line so the reindeer can gallop on their own (percent of the image)
   var SEAM = "42.9% 0,42.9% 50%,45.5% 52.2%,49.3% 54.4%,49.9% 61%,49.5% 68.6%,51.3% 72.4%,53% 75.6%,53% 100%";

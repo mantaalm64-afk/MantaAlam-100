@@ -250,6 +250,8 @@ Rules:
 - Čeština: https://mantaalam.com/cs.html · https://mantaalam.com/o-spolecnosti-mantaalam.html
 - Français: https://mantaalam.com/fr.html · https://mantaalam.com/a-propos-mantaalam-marsa-alam.html
 - Nederlands: https://mantaalam.com/nl.html · https://mantaalam.com/over-mantaalam-marsa-alam.html
+- Русский: https://mantaalam.com/ru.html
+- Українська: https://mantaalam.com/uk.html
 
 ---
 
