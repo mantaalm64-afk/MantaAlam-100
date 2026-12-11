@@ -11,7 +11,7 @@
    Test: add ?stay=pct5 (or eur10 / video) to any page; ?stay=pct5&now=1 opens it at once. */
 (function () {
   "use strict";
-  var OFFER = "";
+  var OFFER = "eur10";
 
   var q = location.search, testOffer = (/[?&]stay=(pct5|eur10|video)\b/.exec(q) || [])[1], draft = /[?&]stay=draft\b/.test(q);
   var test = !!testOffer || draft, now = /[?&]now=1\b/.test(q);
