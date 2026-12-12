@@ -25,6 +25,8 @@
   var lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
   var T = L[lang] || L.en;
   var $ = function (s, r) { return (r || document).querySelector(s); };
+  // The site's CSS gives .btn a display value, which beats the hidden attribute, so hide with a style too
+  function hide(el, h) { if (!el) return; el.hidden = h; if (h) el.style.setProperty("display", "none", "important"); else el.style.removeProperty("display"); }
 
   // 1) WhatsApp number field (needed to confirm the booking) + a hidden trap field for bots
   var nameF = $("#bkName");
@@ -56,11 +58,11 @@
   btn.innerHTML = "<span></span>";
   btn.firstChild.textContent = T.rb;
   oldBtn.parentNode.insertBefore(btn, oldBtn);
-  oldBtn.hidden = true;
+  hide(oldBtn, true);
   oldBtn.classList.remove("bk-again");
   // The form books inside the page only: no WhatsApp step and no WhatsApp link in the form area
   var alt = document.querySelector(".bk-alt");
-  if (alt) alt.hidden = true;
+  hide(alt, true);
   var errP = document.createElement("p");
   errP.className = "bk-ref"; errP.hidden = true;
   errP.style.cssText = "color:#B3261E;font-weight:600";
@@ -77,9 +79,9 @@
       if (done.hidden) return;
       $("dd", phoneRow).textContent = phone.value.trim();
       $(".bk-x", done).textContent = T.rx;
-      btn.hidden = false; btn.disabled = false; btn.firstChild.textContent = T.rb;
+      hide(btn, false); btn.disabled = false; btn.firstChild.textContent = T.rb;
       errP.hidden = true;
-      var ed = $(".bk-edit", done); if (ed) ed.hidden = false;
+      hide($(".bk-edit", done), false);
     }, 0);
   });
 
@@ -112,8 +114,8 @@
         $(".bk-t", done).textContent = first ? T.st.replace("{name}", first) : T.st.replace(/,? ?\{name\} ?/, "");
         $(".bk-x", done).textContent = T.sx;
         errP.hidden = true;
-        btn.hidden = true;
-        var ed = $(".bk-edit", done); if (ed) ed.hidden = true;
+        hide(btn, true);
+        hide($(".bk-edit", done), true);
         try { done.scrollIntoView({ block: "start" }); } catch (e) {}
       })
       .catch(function () {
