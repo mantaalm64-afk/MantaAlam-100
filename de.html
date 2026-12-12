@@ -647,6 +647,6 @@ q(".bk-edit").addEventListener("click",function(){done.hidden=true;f.hidden=fals
 <script src="site.js?v=4" defer></script>
 <script>(function(){var de=document.documentElement;function cl(d){if(d&&d.open)d.close();}document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var b=t.closest("[data-dlg]");if(b){var d=document.getElementById(b.getAttribute("data-dlg"));if(d&&d.showModal){e.preventDefault();d.showModal();de.classList.add("dlg-open");}return;}if(t.closest(".tp-x")){cl(t.closest("dialog"));return;}var a=t.closest("dialog.tp a");if(a)cl(a.closest("dialog"));});var ds=document.querySelectorAll("dialog.tp");for(var i=0;i<ds.length;i++){ds[i].addEventListener("close",function(){de.classList.remove("dlg-open");});ds[i].addEventListener("click",function(e){if(e.target===this)this.close();});}})();</script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".more-btn");if(!b)return;var t=b.previousElementSibling;if(t)t.classList.remove("cl");b.remove();});</script>
-<script src="booking-direct.js?v=1" data-api="https://mantaalam-bookings.mantaalm64.workers.dev/api/book" defer></script>
+<script src="booking-direct.js?v=2" data-api="https://mantaalam-bookings.mantaalm64.workers.dev/api/book" defer></script>
 </body>
 </html>
