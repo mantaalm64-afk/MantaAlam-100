@@ -227,9 +227,23 @@
   function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
   function standalone() { return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
   function pushSupported() { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+  var pushOk = false; // set only after the server has this device's subscription, in this session
   function updatePushBar() {
     $("#iosHint").hidden = !(isIOS() && !standalone());
-    $("#pushBar").hidden = !pushSupported() || Notification.permission === "granted" && store.get("ma_sub") === "1";
+    $("#pushBar").hidden = !pushSupported() || pushOk;
+  }
+  // On every start: if notifications are allowed, make sure the server has this device (re-send it, or make a new one)
+  function syncPush() {
+    if (!pushSupported() || Notification.permission !== "granted") { pushOk = false; updatePushBar(); return; }
+    Promise.all([navigator.serviceWorker.ready, api("/api/vapid")]).then(function (r) {
+      var reg = r[0], key = keyBytes(r[1].key);
+      return reg.pushManager.getSubscription().then(function (sub) {
+        return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      });
+    }).then(function (sub) {
+      return api("/api/subscribe", { body: { subscription: sub.toJSON() } });
+    }).then(function () { pushOk = true; store.set("ma_sub", "1"); updatePushBar(); })
+      .catch(function () { pushOk = false; store.set("ma_sub", null); updatePushBar(); });
   }
   function keyBytes(b64) {
     var s = b64.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
@@ -240,7 +254,7 @@
   function enablePush() {
     if (!pushSupported()) { toast(isIOS() ? "ضيف التطبيق للشاشة الرئيسية الأول وافتحه من هناك" : "المتصفح ده مش بيدعم الإشعارات"); return; }
     Notification.requestPermission().then(function (p) {
-      if (p !== "granted") { toast("الإشعارات مقفولة. افتحها من إعدادات الموبايل"); throw { code: "denied" }; }
+      if (p !== "granted") { toast("الإشعارات مقفولة للتطبيق. افتحها من إعدادات الموبايل ← التطبيقات ← MantaAlam ← الإشعارات"); throw { code: "denied" }; }
       return Promise.all([navigator.serviceWorker.ready, api("/api/vapid")]);
     }).then(function (r) {
       var reg = r[0], key = keyBytes(r[1].key);
@@ -251,7 +265,7 @@
     }).then(function (sub) {
       return api("/api/subscribe", { body: { subscription: sub.toJSON() } });
     }).then(function () {
-      store.set("ma_sub", "1"); updatePushBar(); toast("الإشعارات اتفعّلت 🔔");
+      store.set("ma_sub", "1"); pushOk = true; updatePushBar(); toast("الإشعارات اتفعّلت على الجهاز ده 🔔");
     }).catch(function (e) { if (e && e.code && e.code !== "denied") toast(errText(e.code)); });
   }
 
@@ -310,6 +324,7 @@
     var d = c.getAttribute("data-pick"); state.open[d] = !state.open[d]; render();
   });
   $("#btnPush").addEventListener("click", enablePush);
+  $("#mPush").addEventListener("click", function () { $("#menu").hidden = true; enablePush(); });
   $("#btnRefresh").addEventListener("click", function () { load().then(function () { toast("اتحدّث"); }); });
   $("#btnMenu").addEventListener("click", function () { $("#mTeam").hidden = state.role !== "owner"; $("#menu").hidden = false; });
   $("#mClose").addEventListener("click", function () { $("#menu").hidden = true; });
@@ -318,8 +333,12 @@
   $("#mTeam").addEventListener("click", function () { $("#menu").hidden = true; $("#shareBox").hidden = true; show("#vTeam"); loadTeam(); });
   $("#mTest").addEventListener("click", function () {
     $("#menu").hidden = true;
-    api("/api/test-push", { body: {} }).then(function (r) { toast(r.sent ? "اتبعت لـ " + r.sent + " جهاز" : "مفيش أجهزة مفعّل عليها الإشعارات لسه"); })
-      .catch(function (e) { toast(errText(e.code)); });
+    api("/api/test-push", { body: {} }).then(function (r) {
+      if (r.sent) { toast("اتبعت لـ " + r.sent + " جهاز 🔔"); return; }
+      pushOk = false; store.set("ma_sub", null);
+      show("#vMain"); updatePushBar(); window.scrollTo(0, 0);
+      toast("الإشعارات مش مفعّلة على أي جهاز. دوس فعّل فوق");
+    }).catch(function (e) { toast(errText(e.code)); });
   });
   $$("[data-go=main]").forEach(function (b) { b.addEventListener("click", function () { show("#vMain"); load(); }); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden && state.token && !$("#vMain").hidden) load(); });
@@ -332,7 +351,7 @@
   }
 
   function start() {
-    if (state.token) { show("#vMain"); updatePushBar(); load(); return; }
+    if (state.token) { show("#vMain"); updatePushBar(); syncPush(); load(); return; }
     api("/api/status").then(function (d) { show(d.setup ? "#vSetup" : "#vLogin"); })
       .catch(function (e) { show("#vLogin"); formErr($("#fLogin"), e.code); });
   }
