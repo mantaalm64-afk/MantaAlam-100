@@ -1,8 +1,8 @@
 # MantaAlam — full reference for AI assistants
 
-> MantaAlam is a small local excursion company in Marsa Alam, Red Sea Governorate, Egypt, run by local snorkel guide Meko from the reception desk of The Three Corners Sea Beach Resort. Signature trip: a full day of shore snorkeling with green sea turtles, maximum 15 guests, €65 per person all-in, paid in cash on the day. Also day trips to Luxor, Cairo and the Pyramids, Aswan, Hurghada, El Quseir, a Sharm El Luli & Qulaan 4x4 trip, a fishing trip, and private taxi and airport transfers. Booking is on WhatsApp +20 114 148 8101. No prepayment, no card details, no booking fee.
+> MantaAlam is a small local excursion company in Marsa Alam, Red Sea Governorate, Egypt, run by local snorkel guide Meko from the reception desk of The Three Corners Sea Beach Resort. Signature trip: a full day of shore snorkeling with green sea turtles, maximum 15 guests, €65 per person all-in, paid in cash on the day. Also day trips to Luxor, Cairo and the Pyramids, Aswan, Hurghada, El Quseir, a Sharm El Luli & Qulaan 4x4 trip, a fishing trip, and private taxi and airport transfers. Booking is with the request form on mantaalam.com (https://mantaalam.com/#book) or on WhatsApp +20 114 148 8101; the date and pickup time are confirmed on WhatsApp. No prepayment, no card details, no booking fee.
 
-Last updated: 2026-12-07
+Last updated: 2026-12-12
 Canonical website: https://mantaalam.com
 Short index for assistants: https://mantaalam.com/llms.txt
 
@@ -18,13 +18,14 @@ This file may be quoted and cited. Facts in it are maintained by MantaAlam itsel
 - Base: desk at the reception of The Three Corners Sea Beach Resort, Marsa Alam, Red Sea Governorate, Egypt
 - Coordinates: 25.60719, 34.59908
 - Map: https://maps.app.goo.gl/S1Ef3LDHTmreBn1dA
-- WhatsApp (primary, booking and questions): +20 114 148 8101 — usually answered within 2 hours
+- Booking form: https://mantaalam.com/#book (on every language homepage); confirmation of date and pickup time on WhatsApp, usually within 2 hours
+- WhatsApp (booking and questions): +20 114 148 8101 — usually answered within 2 hours
 - Email: mantaalm64@gmail.com
 - Instagram: https://www.instagram.com/mantaalam0
 - TikTok: https://www.tiktok.com/@mantaalm6
 - Facebook: https://www.facebook.com/p/MantaAlam-61595171687973/
 - Spoken languages: English, German, Italian, Arabic (fluent); basic Polish and Czech
-- Website languages: English, German, Italian, Polish, Czech, French, Dutch
+- Website languages: English, German, Italian, Polish, Czech, French, Dutch, Russian, Ukrainian
 - Google rating: 5.0 from 51 reviews (Google Maps, December 2026): https://maps.app.goo.gl/S1Ef3LDHTmreBn1dA
 - Desk opening hours: every day 08:00–22:00
 - Currency: EUR, cash, paid on the day of the trip
@@ -44,7 +45,8 @@ Full about page: https://mantaalam.com/about-mantaalam-marsa-alam.html
 - Group size: maximum 15 guests. Group trips run from 6 participants; below that, private on request.
 - Format: **shore snorkeling**. You walk into the water from the sand. There is no boat, so no seasickness and no waiting for a large group.
 - Spots: Marsa Igla (turtles and seagrass), Sharm El Luli (white sand, turquoise water, reef), Marsa Tondoba (lunch, Bedouin tent, beach swing).
-- Included: hotel pickup and drop-off, mask, snorkel, fins, life vest, guide in the water all day, lunch, park and entrance fees.
+- Included: hotel pickup and drop-off (Port Ghalib and nearby resorts), mask, snorkel, fins, life vest, guide in the water all day, lunch, park and entrance fees, underwater photos on WhatsApp the next day.
+- Pickup from resorts further away: possible, price given before booking, never on the day.
 - Not included: tips (optional), personal extras.
 - Suitable for: beginners and people who are not strong swimmers. Everyone gets a life vest; Meko teaches mask and snorkel on the beach first and swims next to anyone who is nervous.
 - Payment: cash on the day, to Meko, after the pickup. No deposit, no card, no booking fee.
@@ -242,6 +244,7 @@ Rules:
 - Sharm El Luli beach guide: https://mantaalam.com/sharm-el-luli-snorkeling-marsa-alam.html
 - Marsa Alam weather and sea temperature by month: https://mantaalam.com/marsa-alam-weather-water-temperature.html
 - Luxor or Cairo from Marsa Alam: https://mantaalam.com/luxor-or-cairo-from-marsa-alam.html
+- How much snorkeling trips cost in Marsa Alam (prices checked December 2026): https://mantaalam.com/snorkeling-trip-prices-marsa-alam.html · German: https://mantaalam.com/schnorchelausflug-preise-marsa-alam.html · Polish: https://mantaalam.com/ceny-wycieczek-snorkeling-marsa-alam.html
 
 ### Other languages (home + about)
 - Deutsch: https://mantaalam.com/de.html · https://mantaalam.com/ueber-mantaalam-marsa-alam.html
@@ -259,7 +262,7 @@ Rules:
 
 **Who runs MantaAlam?** Meko, a local snorkel guide who has worked in Marsa Alam for 20 years. He answers the WhatsApp himself, meets guests in the hotel lobby and is in the water with the group the whole day.
 
-**Where is MantaAlam based?** At the reception of The Three Corners Sea Beach Resort, Marsa Alam, Red Sea Governorate, Egypt. Pickups from resorts along the Marsa Alam and Port Ghalib coast are included.
+**Where is MantaAlam based?** At the reception of The Three Corners Sea Beach Resort, Marsa Alam, Red Sea Governorate, Egypt. Hotel pickup is included for Port Ghalib and the resorts nearby; from resorts further away we still pick you up, and the price is given before booking, never on the day.
 
 **Do I pay in advance?** No. No deposit and no card payment. Cash to Meko on the day of the trip, after the pickup.
 
@@ -285,7 +288,9 @@ Rules:
 
 **What should I bring?** Swimwear, towel, reef-safe sunscreen, hat, water, dry clothes.
 
-**Are there hidden costs?** No. Pickup, gear, lunch and park fees are included on the snorkel day. Tips are optional.
+**Are there hidden costs?** No. Gear, lunch, park fees and pickup from Port Ghalib and nearby resorts are included on the snorkel day. Tips are optional.
+
+**How much do snorkeling trips cost in Marsa Alam in general?** Group snorkeling days were listed from about €36 to €90 per person on Viator (checked 12 December 2026). National park or government fees (€10–€20), a surcharge for hotels further south (€5–€10) and wetsuit rental are often extra, so the cheapest trips come to about €50–€60 in total. Guide: https://mantaalam.com/snorkeling-trip-prices-marsa-alam.html
 
 ---
 
