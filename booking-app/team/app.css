@@ -3,7 +3,7 @@
 body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
 [hidden]{display:none!important}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
-.logo{height:34px;width:auto;background:#fff;border-radius:8px;padding:2px 4px}
+.logo{height:38px;width:38px;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .top-t{flex:1;display:flex;flex-direction:column;line-height:1.2}.top-t small{opacity:.75;font-size:.8rem}
 .icon-btn{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;width:40px;height:40px;font-size:1.25rem;cursor:pointer}
 main{max-width:720px;margin:0 auto;padding:14px}

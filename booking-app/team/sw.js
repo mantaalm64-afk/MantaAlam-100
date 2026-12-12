@@ -8,9 +8,13 @@ self.addEventListener("push", function (e) {
   e.waitUntil(Promise.all([
     self.registration.showNotification(title, {
       body: d.body || "افتح التطبيق عشان تشوف التفاصيل",
-      icon: "/icon-192.png",
-      badge: "/icon-192.png",
+      icon: "/icon-v2-192.png",
+      badge: "/badge-v2.png",
       tag: "booking-" + (d.id || Date.now()),
+      renotify: true,
+      silent: false,
+      requireInteraction: true,
+      vibrate: [300, 120, 300, 120, 600],
       data: { id: d.id || 0 },
       lang: "ar", dir: "rtl",
     }),

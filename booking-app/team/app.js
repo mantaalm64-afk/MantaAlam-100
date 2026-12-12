@@ -193,6 +193,26 @@
     }).catch(function (e) { if (e.code !== "login") toast(errText(e.code)); });
   }
 
+  // A short sound when a booking arrives while the app is open on screen
+  var actx = null;
+  function unlockAudio() {
+    try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch (e) {}
+  }
+  document.addEventListener("click", unlockAudio, { once: true });
+  document.addEventListener("touchstart", unlockAudio, { once: true });
+  function chime() {
+    try {
+      unlockAudio(); if (!actx) return;
+      [[880, 0], [1175, 0.16], [1568, 0.32]].forEach(function (n) {
+        var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + n[1];
+        o.type = "sine"; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.5);
+      });
+      if (navigator.vibrate) navigator.vibrate([300, 120, 300]);
+    } catch (e) {}
+  }
+
   // ---------- push ----------
   function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
   function standalone() { return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
@@ -284,7 +304,9 @@
   setInterval(function () { if (!document.hidden && state.token && !$("#vMain").hidden) load(); }, 60000);
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").catch(function () {});
-    navigator.serviceWorker.addEventListener("message", function (e) { if (e.data && e.data.type === "booking") { load(); } });
+    navigator.serviceWorker.addEventListener("message", function (e) {
+      if (e.data && e.data.type === "booking") { chime(); if (e.data.id) toast("🐢 حجز جديد وصل"); load(); }
+    });
   }
 
   function start() {
