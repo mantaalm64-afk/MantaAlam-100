@@ -8,8 +8,8 @@ self.addEventListener("push", function (e) {
   e.waitUntil(Promise.all([
     self.registration.showNotification(title, {
       body: d.body || "افتح التطبيق عشان تشوف التفاصيل",
-      icon: "/icon-v2-192.png",
-      badge: "/badge-v2.png",
+      icon: "/icon-v3-192.png",
+      badge: "/badge-v3.png",
       tag: "booking-" + (d.id || Date.now()),
       renotify: true,
       silent: false,

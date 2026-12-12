@@ -344,6 +344,13 @@ async function api(req, env, ctx, path) {
   if (path === "/api/bookings" && method === "GET") return listBookings(req, env);
   let m = path.match(/^\/api\/bookings\/(\d+)\/status$/);
   if (m && method === "POST") return setStatus(req, env, me, +m[1]);
+  m = path.match(/^\/api\/bookings\/(\d+)\/delete$/);
+  if (m && method === "POST") {
+    ownerOnly(me);
+    const r = await env.DB.prepare("DELETE FROM bookings WHERE id = ?").bind(+m[1]).run();
+    if (!r.meta || !r.meta.changes) throw new HttpError(404, "not_found");
+    return json({ ok: true });
+  }
   if (path === "/api/subscribe" && method === "POST") {
     const b = await body(req);
     const s = b.subscription || {};
@@ -390,7 +397,7 @@ function asset(path, origin) {
   const bodyData = a.b64 ? unb64u(a.b64) : a.text.split("__ORIGIN__").join(origin);
   const headers = {
     "Content-Type": a.type,
-    "Cache-Control": path === "/sw.js" || path.endsWith(".html") ? "no-cache" : "public, max-age=3600",
+    "Cache-Control": path === "/sw.js" || path.endsWith(".html") || path.endsWith(".js") || path.endsWith(".css") || path.endsWith(".webmanifest") ? "no-cache" : "public, max-age=86400",
     "X-Content-Type-Options": "nosniff",
     "X-Robots-Tag": "noindex, nofollow",
   };

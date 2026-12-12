@@ -12,7 +12,7 @@
     wrong: "الاسم أو الرقم السري غلط", locked: "محاولات كتير غلط. استنى ربع ساعة وجرب تاني",
     pin: "الرقم السري لازم يكون من 4 لـ 8 أرقام", name: "اكتب الاسم", name_taken: "الاسم ده موجود قبل كده",
     already_setup: "الحساب الأساسي متعمل قبل كده. سجّل دخول", owner_only: "صاحب الشغل بس اللي يقدر يعمل كده",
-    no_db: "قاعدة البيانات مش متوصلة بالتطبيق لسه (خطوة الربط DB في Cloudflare)", net: "مفيش نت أو السيرفر مش بيرد",
+    not_found: "الحجز ده مش موجود (يمكن اتمسح)", no_db: "قاعدة البيانات مش متوصلة بالتطبيق لسه (خطوة الربط DB في Cloudflare)", net: "مفيش نت أو السيرفر مش بيرد",
   };
   function errText(code) { return ERR[code] || ("حصلت مشكلة (" + code + ")"); }
 
@@ -59,9 +59,10 @@
     var t = today.split("-"), td = Date.UTC(+t[0], +t[1] - 1, +t[2]);
     var diff = Math.round((dt - td) / 864e5);
     var base = DAYS[dt.getUTCDay()] + " " + (+p[2]) + " " + MONTHS[+p[1] - 1];
-    return diff === 0 ? "النهارده · " + base : diff === 1 ? "بكرة · " + base : base;
+    return { tag: diff === 0 ? "النهارده" : diff === 1 ? "بكرة" : diff < 0 ? "فات" : "بعد " + diff + " يوم", text: base };
   }
   var FLAGS = { en: "🇬🇧", de: "🇩🇪", pl: "🇵🇱", it: "🇮🇹", cs: "🇨🇿", fr: "🇫🇷", nl: "🇳🇱", ru: "🇷🇺", uk: "🇺🇦" };
+  var EMO = { snorkel: "🐢", luxor: "🏛️", "luxor-private": "🏛️", cairo: "🐪", "cairo-road": "🚐", aswan: "⛵", hurghada: "🏙️", quseir: "🕌", "luli-qulaan": "🏝️", fishing: "🎣" };
   var STATUS = { "new": "جديد", confirmed: "متأكد", cancelled: "ملغي" };
   var SWIM = { "confident": "عوم كويس", "OK": "متوسط", "not strong": "ضعيف" };
 
@@ -116,10 +117,11 @@
       var snork = live.filter(function (b) { return b.trip_id === "snorkel"; }).reduce(function (n, b) { return n + people(b); }, 0);
       var head = document.createElement("div"); head.className = "day";
       var meta = '<div class="day-meta">';
-      if (snork) meta += '<span class="chip' + (snork >= d.snorkelMax ? " full" : "") + '">🐢 ' + snork + "/" + d.snorkelMax + "</span>";
-      if (live.length) meta += '<button class="chip" data-pick="' + date + '">🚐 البيك أب</button>';
+      if (snork) meta += '<span class="chip' + (snork >= d.snorkelMax ? " full" : "") + '">🐢 ' + snork + " من " + d.snorkelMax + "</span>";
+      if (live.length) meta += '<button class="chip' + (state.open[date] ? " on" : "") + '" data-pick="' + date + '">🚐 البيك أب</button>';
       meta += "</div>";
-      head.innerHTML = "<h3>" + esc(dayLabel(date, d.today)) + "</h3>" + meta;
+      var dl = dayLabel(date, d.today);
+      head.innerHTML = '<div><p class="eyebrow">' + esc(dl.tag) + "</p><h3>" + esc(dl.text) + "</h3></div>" + meta;
       box.appendChild(head);
       if (state.open[date]) {
         var byHotel = {};
@@ -138,40 +140,48 @@
     var hl = location.hash.match(/^#b=(\d+)/);
     if (hl) { var el = $("#bk-" + hl[1]); if (el) { el.classList.add("flash"); el.scrollIntoView({ block: "center" }); } history.replaceState(null, "", "/"); }
   }
+  function row(k, v, cls) { return "<div" + (cls ? ' class="' + cls + '"' : "") + "><dt>" + k + "</dt><dd>" + v + "</dd></div>"; }
   function card(b) {
     var el = document.createElement("article");
     el.className = "bk st-" + b.status; el.id = "bk-" + b.id;
     var g = b.adults + " كبار" + (b.kids ? " · " + b.kids + " أطفال (5–11)" : "") + (b.infants ? " · " + b.infants + " تحت 5" : "");
     var created = new Date(b.created_at);
+    var when = created.toLocaleString("ar-EG", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Africa/Cairo" });
     el.innerHTML =
-      '<div class="bk-h"><b>' + esc(b.trip) + '</b><span class="badge b-' + b.status + '">' + STATUS[b.status] + "</span></div>" +
+      '<div class="bk-h"><div class="bk-e">' + (EMO[b.trip_id] || "✨") + '</div><div class="bk-ti"><b>' + esc(b.trip) + "</b><small>" + people(b) + " أفراد · " + esc(b.ref) + "</small></div>" +
+      '<span class="badge b-' + b.status + '">' + STATUS[b.status] + "</span></div>" +
       "<dl>" +
-      "<dt>الاسم</dt><dd>" + esc(b.name) + " " + (FLAGS[b.lang] || "") + "</dd>" +
-      '<dt>واتساب</dt><dd><a href="' + esc(waLink(b)) + '" target="_blank" rel="noopener" dir="ltr">' + esc(b.phone) + "</a></dd>" +
-      "<dt>الفندق</dt><dd>" + esc(b.hotel) + (b.room ? " · غرفة " + esc(b.room) : "") + "</dd>" +
-      "<dt>العدد</dt><dd>" + g + "</dd>" +
-      (b.swim ? "<dt>العوم</dt><dd>" + esc(SWIM[b.swim] || b.swim) + "</dd>" : "") +
-      (b.total ? "<dt>الإجمالي</dt><dd>" + esc(b.total) + " (يوم الرحلة)</dd>" : "") +
-      (b.note ? "<dt>ملاحظة</dt><dd>" + esc(b.note) + "</dd>" : "") +
-      "<dt>المرجع</dt><dd dir=\"ltr\">" + esc(b.ref) + "</dd>" +
-      "<dt>وصل</dt><dd>" + created.toLocaleString("ar-EG", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Africa/Cairo" }) +
-      (b.updated_by ? " · آخر تعديل: " + esc(b.updated_by) : "") + "</dd>" +
-      "</dl>";
+      row("الاسم", esc(b.name) + " " + (FLAGS[b.lang] || "")) +
+      row("واتساب", '<a href="' + esc(waLink(b)) + '" target="_blank" rel="noopener" dir="ltr">' + esc(b.phone) + "</a>") +
+      row("الفندق", esc(b.hotel) + (b.room ? " · غرفة " + esc(b.room) : "")) +
+      row("العدد", g) +
+      (b.swim ? row("العوم", esc(SWIM[b.swim] || b.swim)) : "") +
+      (b.note ? row("ملاحظة", esc(b.note)) : "") +
+      (b.total ? row("الإجمالي", esc(b.total) + "<small>بيدفع يوم الرحلة</small>", "tot") : "") +
+      "</dl>" +
+      '<p class="meta">وصل ' + when + (b.updated_by ? " · آخر تعديل: " + esc(b.updated_by) : "") + "</p>";
     var acts = document.createElement("div"); acts.className = "acts";
     if (b.status === "new") {
-      acts.appendChild(btn("✅ تأكيد + رسالة واتساب", "btn ok", function () { setStatus(b, "confirmed", true); }));
+      acts.appendChild(btn("✅ تأكيد + رسالة للضيف", "btn btn-book", function () { setStatus(b, "confirmed", true); }));
     }
     if (b.status === "confirmed") {
-      var a = document.createElement("a"); a.className = "btn wa"; a.href = waLink(b, confirmText(b)); a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "💬 ابعت التأكيد تاني"; acts.appendChild(a);
+      var a = document.createElement("a"); a.className = "btn btn-wa"; a.href = waLink(b, confirmText(b)); a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "ابعت التأكيد تاني"; acts.appendChild(a);
     }
-    var chat = document.createElement("a"); chat.className = "btn"; chat.href = waLink(b); chat.target = "_blank"; chat.rel = "noopener"; chat.textContent = "💬 واتساب";
+    var chat = document.createElement("a"); chat.className = "btn btn-line"; chat.href = waLink(b); chat.target = "_blank"; chat.rel = "noopener"; chat.textContent = "💬 كلّم الضيف";
     acts.appendChild(chat);
-    if (b.status !== "cancelled") acts.appendChild(btn("إلغاء", "btn danger", function () {
-      if (confirm("تلغي حجز " + b.name + "؟")) setStatus(b, "cancelled");
+    if (b.status !== "cancelled") acts.appendChild(btn("إلغاء", "btn btn-line", function () {
+      if (confirm("تلغي حجز " + b.name + "؟ هيفضل في القايمة على إنه ملغي.")) setStatus(b, "cancelled");
     }));
-    else acts.appendChild(btn("رجّعه جديد", "btn", function () { setStatus(b, "new"); }));
+    else acts.appendChild(btn("رجّعه جديد", "btn btn-line", function () { setStatus(b, "new"); }));
     el.appendChild(acts);
+    if (state.role === "owner") {
+      el.appendChild(btn("🗑 مسح نهائي", "del", function () {
+        if (!confirm("مسح نهائي لحجز " + b.name + " (" + b.ref + ")؟\nالحجز هيتمسح خالص ومش هينفع يرجع.")) return;
+        api("/api/bookings/" + b.id + "/delete", { body: {} }).then(function () { toast("اتمسح نهائي"); load(); })
+          .catch(function (e) { toast(errText(e.code)); });
+      }));
+    }
     return el;
   }
   function btn(t, cls, fn) { var x = document.createElement("button"); x.className = cls; x.textContent = t; x.addEventListener("click", fn); return x; }
@@ -251,13 +261,24 @@
       var ul = $("#staffList"); ul.innerHTML = "";
       d.staff.forEach(function (s) {
         var li = document.createElement("li");
-        li.innerHTML = "<span><b>" + esc(s.name) + "</b> · " + (s.role === "owner" ? "صاحب شغل" : "مرشد") + " · 🔔 " + s.devices + "</span>";
-        if (s.name !== state.name) li.appendChild(btn("حذف", "btn small danger", function () {
-          if (confirm("تحذف " + s.name + "؟")) api("/api/staff/" + s.id + "/delete", { body: {} }).then(loadTeam).catch(function (e) { toast(errText(e.code)); });
+        li.innerHTML = "<span><b>" + esc(s.name) + "</b><small>" + (s.role === "owner" ? "صاحب شغل" : "مرشد") + " · " +
+          (s.devices ? "الإشعارات شغالة على " + s.devices + " جهاز" : "الإشعارات لسه متفعّلتش") + "</small></span>";
+        if (s.name !== state.name) li.appendChild(btn("حذف", "btn small btn-line", function () {
+          if (confirm("تحذف " + s.name + " من الفريق؟ مش هيقدر يدخل التطبيق تاني.")) api("/api/staff/" + s.id + "/delete", { body: {} }).then(loadTeam).catch(function (e) { toast(errText(e.code)); });
         }));
         ul.appendChild(li);
       });
     }).catch(function (e) { toast(errText(e.code)); });
+  }
+  function showShare(name, pin) {
+    var text = "أهلاً " + name + " 👋\nده تطبيق حجوزات MantaAlam:\n" + location.origin + "/\n\nالاسم: " + name + "\nالرقم السري: " + pin +
+      "\n\nافتح الرابط من موبايلك، وضيفه للشاشة الرئيسية، وبعد ما تدخل دوس فعّل عشان توصلك الإشعارات.";
+    $("#shareText").textContent = text;
+    $("#shareWa").href = "https://wa.me/?text=" + encodeURIComponent(text);
+    $("#shareBox").hidden = false;
+    $("#shareCopy").onclick = function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast("اتنسخ ✅"); }, function () { toast("انسخها يدوي من المربع"); });
+    };
   }
 
   // ---------- wiring ----------
@@ -273,8 +294,9 @@
   });
   $("#fStaff").addEventListener("submit", function (e) {
     e.preventDefault(); var f = e.target; formErr(f);
-    api("/api/staff", { body: { name: f.elements.name.value, pin: f.elements.pin.value, role: f.elements.role.value } }).then(function () {
-      toast("اتضاف ✅ ابعتله رابط التطبيق والاسم والرقم السري"); f.reset(); loadTeam();
+    var nm = f.elements.name.value.trim(), pn = f.elements.pin.value;
+    api("/api/staff", { body: { name: nm, pin: pn, role: f.elements.role.value } }).then(function () {
+      toast("اتضاف ✅"); f.reset(); loadTeam(); showShare(nm, pn);
     }).catch(function (x) { formErr(f, x.code); });
   });
   $$(".tab").forEach(function (t) {
@@ -293,7 +315,7 @@
   $("#mClose").addEventListener("click", function () { $("#menu").hidden = true; });
   $("#menu").addEventListener("click", function (e) { if (e.target.id === "menu") $("#menu").hidden = true; });
   $("#mLogout").addEventListener("click", function () { $("#menu").hidden = true; logout(); });
-  $("#mTeam").addEventListener("click", function () { $("#menu").hidden = true; show("#vTeam"); loadTeam(); });
+  $("#mTeam").addEventListener("click", function () { $("#menu").hidden = true; $("#shareBox").hidden = true; show("#vTeam"); loadTeam(); });
   $("#mTest").addEventListener("click", function () {
     $("#menu").hidden = true;
     api("/api/test-push", { body: {} }).then(function (r) { toast(r.sent ? "اتبعت لـ " + r.sent + " جهاز" : "مفيش أجهزة مفعّل عليها الإشعارات لسه"); })
