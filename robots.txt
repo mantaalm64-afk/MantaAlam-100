@@ -3,6 +3,7 @@
 # Machine-readable summary for assistants: https://mantaalam.com/llms.txt
 # Full reference (all prices and FAQ):      https://mantaalam.com/llms-full.txt
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # Search engines
