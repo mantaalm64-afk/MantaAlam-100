@@ -68,7 +68,7 @@ section{padding:72px 0}
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hdr{display:flex;align-items:center;gap:16px;height:64px}
-.logo{display:flex;align-items:center;flex:none}.logo img{display:block;height:34px;width:auto;max-width:100%;object-fit:contain}@media(min-width:980px){.logo img{height:40px}}
+.logo img{height:44px;width:auto}
 .hnav{display:none;gap:22px;margin-left:auto}
 .hnav a{text-decoration:none;color:var(--muted);font-size:.95rem}
 .hnav a:hover{color:var(--ink)}
@@ -322,7 +322,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
 </svg>
 <header>
   <div class="wrap hdr">
-    <a class="logo" href="./" aria-label="MantaAlam"><img src="logo-header-2.webp" alt="MantaAlam" width="73" height="34"></a>
+    <a class="logo" href="./" aria-label="MantaAlam"><img src="logo.png" alt="MantaAlam" width="59" height="44"></a>
     <select class="lang" id="lang" aria-label="Language"><option value="aswan-day-trip-from-marsa-alam.html" selected>English</option><option value="assuan-ausflug-ab-marsa-alam.html">Deutsch</option><option value="escursione-assuan-da-marsa-alam.html">Italiano</option><option value="wycieczka-asuan-z-marsa-alam.html">Polski</option><option value="vylet-asuan-z-marsa-alam.html">Čeština</option></select>
     <a class="btn btn-book" href="./#book-aswan">Book</a>
     <a class="btn btn-wa" href="https://wa.me/201141488101?text=Hi%20Meko%21%20%5BWEB%5D%20I%27m%20interested%20in%3A%20Aswan." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
@@ -389,7 +389,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
 </footer>
 <div class="sticky" id="sticky"><div class="sp"><span>€120</span> <small>per person</small></div><a class="btn btn-book" href="./#book-aswan">Book</a><a class="btn btn-wa btn-icon" href="https://wa.me/201141488101?text=Hi%20Meko%21%20%5BWEB%5D%20I%27m%20interested%20in%3A%20Aswan." target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a></div>
 <dialog class="lb" id="lb" aria-label="Photo"><button type="button" class="lb-x" aria-label="Close">×</button><button type="button" class="lb-p" aria-label="Previous">‹</button><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><p></p><button type="button" class="lb-n" aria-label="Next">›</button></dialog><script>(function(){var d=document.getElementById("lb");if(!d||!d.showModal)return;var im=d.querySelector("img"),cp=d.querySelector("p"),A=[].slice.call(document.querySelectorAll(".trip-pg .tp-gal img")),i=0,sx=0;function show(k){i=(k+A.length)%A.length;im.src=A[i].src;im.alt=A[i].alt;cp.textContent=A[i].alt;}A.forEach(function(x,k){x.addEventListener("click",function(){show(k);d.showModal();});});d.querySelector(".lb-x").onclick=function(){d.close();};d.querySelector(".lb-p").onclick=function(){show(i-1);};d.querySelector(".lb-n").onclick=function(){show(i+1);};d.addEventListener("click",function(e){if(e.target===d)d.close();});d.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;},{passive:true});d.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(dx<0?i+1:i-1);});document.addEventListener("keydown",function(e){if(!d.open)return;if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1);});})();</script>
-<script src="site.js?v=6" defer></script>
+<script src="site.js?v=5" defer></script>
 <script>(function(){var s=document.getElementById("sticky"),a=document.querySelector(".tpg-box"),b=document.getElementById("tpgEnd");if(!s||!a||!b)return;function f(){var p=a.getBoundingClientRect().bottom<0,e=b.getBoundingClientRect().top<innerHeight;s.classList.toggle("on",p&&!e);}addEventListener("scroll",f,{passive:true});f();})();</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bfee731d34d4d538827677e944dc996"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
