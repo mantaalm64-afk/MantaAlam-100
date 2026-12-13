@@ -64,6 +64,31 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
   var CODE = { "English": "en", "Deutsch": "de", "Italiano": "it", "Polski": "pl", "Čeština": "cs",
                "Français": "fr", "Nederlands": "nl", "Русский": "ru", "Українська": "uk" };
 
+  var lcss = document.createElement("style");
+  lcss.textContent =
+    ".lflag{width:20px;height:14px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.14)}" +
+    ".lsw{position:relative;margin-left:auto}" +
+    ".lsw-b{display:inline-flex;align-items:center;gap:7px;height:38px;font:700 .86rem var(--sans);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:0 9px;background:#fff;cursor:pointer}" +
+    ".lsw-b:hover{border-color:#C9BBA0}.lsw-b:focus-visible{outline:3px solid var(--ocean);outline-offset:2px}" +
+    ".lsw-g{position:relative;width:17px;height:17px;flex:none}.lsw-g svg{width:17px;height:17px;display:block}" +
+    ".lsw-n{position:absolute;right:-7px;top:-7px;min-width:14px;height:14px;border-radius:7px;background:var(--teal);color:#fff;font:700 9px/14px var(--sans);text-align:center;padding:0 2px}" +
+    ".lsw-c{width:9px;height:9px;flex:none;transition:transform .15s}.lsw.open .lsw-c{transform:rotate(180deg)}" +
+    ".lsw-m{display:none;position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(12,44,66,.2);padding:6px;z-index:60}" +
+    ".lsw.open .lsw-m{display:block}" +
+    ".lsw-h{font:700 .8rem var(--sans);color:var(--muted);padding:6px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}" +
+    ".lsw-m a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font:500 .95rem var(--sans)}" +
+    ".lsw-m a:hover,.lsw-m a:focus{background:var(--sand);outline:none}" +
+    ".lsw-m a[aria-current]{font-weight:700;background:#F2F6F8}" +
+    ".lsw-m a b{font:700 .76rem var(--sans);color:var(--muted);width:20px}" +
+    "@media(min-width:980px){.lsw{margin-left:0}}" +
+    ".lbar{padding:7px 0;font-size:.88rem}.lbar .wrap{gap:10px}" +
+    ".lbar .lmsg{display:flex;align-items:center;gap:8px;min-width:0}" +
+    ".lbar .lflag{box-shadow:0 0 0 1px rgba(255,255,255,.4)}" +
+    ".lbar a.lgo{background:#fff;color:var(--navy);text-decoration:none;border-radius:999px;padding:6px 12px;white-space:nowrap;font-weight:700;margin-left:auto}" +
+    ".lbar a.lgo:hover{background:var(--sand)}" +
+    "@media(max-width:420px){.lbar .ltxt{display:none}}";
+  document.head.appendChild(lcss);
+
   var page = document.documentElement.lang;
   // Language button: globe with the number of languages, current flag and code; opens a list of flags, codes and names
   if (sel && sel.options.length > 1) {
