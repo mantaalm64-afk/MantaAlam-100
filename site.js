@@ -81,6 +81,8 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
     ".lsw-m a[aria-current]{font-weight:700;background:#F2F6F8}" +
     ".lsw-m a b{font:700 .76rem var(--sans);color:var(--muted);width:20px}" +
     "@media(min-width:980px){.lsw{margin-left:0}}" +
+    "html,body{overflow-x:clip}.hdr>*{min-width:0}.hdr .logo{flex:0 1 auto}" +
+    "@media(max-width:420px){.hdr{gap:6px}.lsw-b{gap:5px;padding:0 7px}.lsw-c{display:none}.hdr .btn{padding:10px 11px}}" +
     ".lbar{padding:7px 0;font-size:.88rem}.lbar .wrap{gap:10px}" +
     ".lbar .lmsg{display:flex;align-items:center;gap:8px;min-width:0}" +
     ".lbar .lflag{box-shadow:0 0 0 1px rgba(255,255,255,.4)}" +

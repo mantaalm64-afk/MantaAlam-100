@@ -67,7 +67,7 @@ section{padding:72px 0}
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hdr{display:flex;align-items:center;gap:16px;height:64px}
-.logo img{height:44px;width:auto}@media(max-width:400px){.logo img{height:38px}}
+.logo img{height:30px;width:auto;max-width:100%}@media(min-width:980px){.logo img{height:38px}}
 .hnav{display:none;gap:22px;margin-left:auto}
 .hnav a{text-decoration:none;color:var(--muted);font-size:.95rem}
 .hnav a:hover{color:var(--ink)}
@@ -321,7 +321,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
 </svg>
 <header>
   <div class="wrap hdr">
-    <a class="logo" href="pl.html" aria-label="MantaAlam"><img src="logo-header.webp" alt="MantaAlam" width="99" height="44"></a>
+    <a class="logo" href="pl.html" aria-label="MantaAlam"><img src="logo-header.webp" alt="MantaAlam" width="67" height="30"></a>
     <select class="lang" id="lang" aria-label="Język"><option value="excursions-marsa-alam.html">English</option><option value="ausfluege-marsa-alam.html">Deutsch</option><option value="escursioni-marsa-alam.html">Italiano</option><option value="wycieczki-fakultatywne-marsa-alam.html" selected>Polski</option><option value="fakultativni-vylety-marsa-alam.html">Čeština</option></select>
     <a class="btn btn-book" href="pl.html#book">Rezerwuj</a>
     <a class="btn btn-wa" href="https://wa.me/201141488101?text=Cze%C5%9B%C4%87%20Meko%21%20%5BWEB%5D%20Interesuje%20mnie%3A%20Wycieczki%20fakultatywne%20z%20Marsa%20Alam." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
@@ -392,7 +392,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Photo"><button type="button" class="lb-x" aria-label="Close">×</button><button type="button" class="lb-p" aria-label="Previous">‹</button><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><p></p><button type="button" class="lb-n" aria-label="Next">›</button></dialog><script>(function(){var d=document.getElementById("lb");if(!d||!d.showModal)return;var im=d.querySelector("img"),cp=d.querySelector("p"),A=[].slice.call(document.querySelectorAll(".trip-pg .tp-gal img")),i=0,sx=0;function show(k){i=(k+A.length)%A.length;im.src=A[i].src;im.alt=A[i].alt;cp.textContent=A[i].alt;}A.forEach(function(x,k){x.addEventListener("click",function(){show(k);d.showModal();});});d.querySelector(".lb-x").onclick=function(){d.close();};d.querySelector(".lb-p").onclick=function(){show(i-1);};d.querySelector(".lb-n").onclick=function(){show(i+1);};d.addEventListener("click",function(e){if(e.target===d)d.close();});d.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;},{passive:true});d.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(dx<0?i+1:i-1);});document.addEventListener("keydown",function(e){if(!d.open)return;if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1);});})();</script>
-<script src="site.js?v=5" defer></script>
+<script src="site.js?v=6" defer></script>
 
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bfee731d34d4d538827677e944dc996"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

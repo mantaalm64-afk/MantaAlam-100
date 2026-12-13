@@ -67,7 +67,7 @@ section{padding:72px 0}
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hdr{display:flex;align-items:center;gap:16px;height:64px}
-.logo img{height:44px;width:auto}@media(max-width:400px){.logo img{height:38px}}
+.logo img{height:30px;width:auto;max-width:100%}@media(min-width:980px){.logo img{height:38px}}
 .hnav{display:none;gap:22px;margin-left:auto}
 .hnav a{text-decoration:none;color:var(--muted);font-size:.95rem}
 .hnav a:hover{color:var(--ink)}
@@ -314,7 +314,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
 </svg>
 <header>
   <div class="wrap hdr">
-    <a class="logo" href="./" aria-label="MantaAlam"><img src="logo-header.webp" alt="MantaAlam" width="99" height="44"></a>
+    <a class="logo" href="./" aria-label="MantaAlam"><img src="logo-header.webp" alt="MantaAlam" width="67" height="30"></a>
     
     <select class="lang" id="lang" aria-label="Language"><option value="three-corners-sea-beach-resort.html" selected>English</option><option value="de-three-corners-sea-beach-resort.html">Deutsch</option><option value="it-three-corners-sea-beach-resort.html">Italiano</option><option value="pl-three-corners-sea-beach-resort.html">Polski</option><option value="cs-three-corners-sea-beach-resort.html">Čeština</option></select>
     <a class="btn btn-book" href="./#book">Book</a>
@@ -409,7 +409,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
     </ul>
   </div>
 </footer>
-<script src="site.js?v=5" defer></script>
+<script src="site.js?v=6" defer></script>
 <script>(function(){var de=document.documentElement;function cl(d){if(d&&d.open)d.close();}document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var b=t.closest("[data-dlg]");if(b){var d=document.getElementById(b.getAttribute("data-dlg"));if(d&&d.showModal){e.preventDefault();d.showModal();de.classList.add("dlg-open");}return;}if(t.closest(".tp-x")){cl(t.closest("dialog"));return;}var a=t.closest("dialog.tp a");if(a)cl(a.closest("dialog"));});var ds=document.querySelectorAll("dialog.tp");for(var i=0;i<ds.length;i++){ds[i].addEventListener("close",function(){de.classList.remove("dlg-open");});ds[i].addEventListener("click",function(e){if(e.target===this)this.close();});}})();</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bfee731d34d4d538827677e944dc996"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
