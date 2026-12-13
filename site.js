@@ -35,23 +35,88 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
     location.href = sel.value;
   });
 
-  // Suggest the visitor's own language (never forces a redirect)
-  var MSG = {
-    en: "View this page in English", de: "Diese Seite auf Deutsch ansehen",
-    it: "Vedi questa pagina in italiano", pl: "Zobacz tę stronę po polsku", cs: "Zobrazit stránku v češtině",
-    fr: "Voir cette page en français", nl: "Bekijk deze pagina in het Nederlands",
-    ru: "Открыть страницу на русском", uk: "Відкрити сторінку українською"
+  // Language hint and language menu cue (no redirect: crawlers and guests always stay on the page they opened)
+  var FLAGS = {
+    en: '<rect width="20" height="14" fill="#012169"/><path d="M0 0l20 14M20 0L0 14" stroke="#fff" stroke-width="3"/><path d="M0 0l20 14M20 0L0 14" stroke="#C8102E" stroke-width="1"/><path d="M10 0v14M0 7h20" stroke="#fff" stroke-width="4.5"/><path d="M10 0v14M0 7h20" stroke="#C8102E" stroke-width="2.5"/>',
+    de: '<rect width="20" height="14" fill="#FFCE00"/><rect width="20" height="9.33" fill="#DD0000"/><rect width="20" height="4.67" fill="#000"/>',
+    it: '<rect width="20" height="14" fill="#CE2B37"/><rect width="13.33" height="14" fill="#fff"/><rect width="6.67" height="14" fill="#009246"/>',
+    fr: '<rect width="20" height="14" fill="#EF4135"/><rect width="13.33" height="14" fill="#fff"/><rect width="6.67" height="14" fill="#0055A4"/>',
+    nl: '<rect width="20" height="14" fill="#21468B"/><rect width="20" height="9.33" fill="#fff"/><rect width="20" height="4.67" fill="#AE1C28"/>',
+    ru: '<rect width="20" height="14" fill="#D52B1E"/><rect width="20" height="9.33" fill="#0039A6"/><rect width="20" height="4.67" fill="#fff"/>',
+    uk: '<rect width="20" height="14" fill="#FFD700"/><rect width="20" height="7" fill="#0057B7"/>',
+    pl: '<rect width="20" height="14" fill="#DC143C"/><rect width="20" height="7" fill="#fff"/>',
+    cs: '<rect width="20" height="14" fill="#D7141A"/><rect width="20" height="7" fill="#fff"/><path d="M0 0l10 7-10 7z" fill="#11457E"/>'
   };
+  function flag(l) { return FLAGS[l] ? '<svg class="lflag" viewBox="0 0 20 14" aria-hidden="true">' + FLAGS[l] + "</svg>" : ""; }
+  var MSG = {
+    en: ["This page is also in English", "Read in English", "Close"],
+    de: ["Diese Seite gibt es auch auf Deutsch", "Auf Deutsch lesen", "Schließen"],
+    it: ["Questa pagina c'è anche in italiano", "Leggi in italiano", "Chiudi"],
+    pl: ["Ta strona jest też po polsku", "Czytaj po polsku", "Zamknij"],
+    cs: ["Tato stránka je i v češtině", "Číst česky", "Zavřít"],
+    fr: ["Cette page existe aussi en français", "Lire en français", "Fermer"],
+    nl: ["Deze pagina is er ook in het Nederlands", "Lees in het Nederlands", "Sluiten"],
+    ru: ["Эта страница есть и на русском", "Читать на русском", "Закрыть"],
+    uk: ["Ця сторінка є й українською", "Читати українською", "Закрити"]
+  };
+  var WORD = { en: "languages", de: "Sprachen", it: "lingue", pl: "języków", cs: "jazyků",
+               fr: "langues", nl: "talen", ru: "языков", uk: "мов" };
+  var CODE = { "English": "en", "Deutsch": "de", "Italiano": "it", "Polski": "pl", "Čeština": "cs",
+               "Français": "fr", "Nederlands": "nl", "Русский": "ru", "Українська": "uk" };
+
   var page = document.documentElement.lang;
+  // Language button: globe with the number of languages, current flag and code; opens a list of flags, codes and names
+  if (sel && sel.options.length > 1) {
+    var opts = [].slice.call(sel.options), n = opts.length, cur = page;
+    var rows = opts.map(function (o) {
+      var name = o.textContent.trim(), code = CODE[name] || "";
+      if (o.selected) cur = code || cur;
+      return '<a href="' + o.value + '" lang="' + code + '" hreflang="' + code + '"' + (o.selected ? ' aria-current="page"' : "") + ">" +
+        flag(code) + "<b>" + code.toUpperCase() + "</b>" + name + "</a>";
+    }).join("");
+    var head = "🌐 " + n + " " + (WORD[page] || WORD.en);
+    var sw = document.createElement("div");
+    sw.className = "lsw";
+    sw.innerHTML = '<button type="button" class="lsw-b" aria-haspopup="true" aria-expanded="false" aria-label="' +
+      (sel.getAttribute("aria-label") || "Language") + ": " + head.slice(3) + '" title="' + head.slice(3) + '">' +
+      '<span class="lsw-g" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0C2C42" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg><span class="lsw-n">' + n + "</span></span>" +
+      flag(cur) + "<span>" + cur.toUpperCase() + "</span>" +
+      '<svg class="lsw-c" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
+      '<div class="lsw-m"><div class="lsw-h">' + head + "</div>" + rows + "</div>";
+    sel.parentNode.insertBefore(sw, sel);
+    sel.hidden = true; sel.style.display = "none";
+    var btn = sw.querySelector(".lsw-b");
+    var setOpen = function (on) { sw.classList.toggle("open", on); btn.setAttribute("aria-expanded", on ? "true" : "false"); };
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var on = !sw.classList.contains("open"); setOpen(on);
+      if (on) { var f = sw.querySelector(".lsw-m a[aria-current]") || sw.querySelector(".lsw-m a"); if (f) f.focus(); }
+    });
+    document.addEventListener("click", function (e) { if (!sw.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sw.classList.contains("open")) { setOpen(false); btn.focus(); } });
+    [].forEach.call(sw.querySelectorAll(".lsw-m a"), function (a) {
+      a.addEventListener("click", function () { try { localStorage.setItem("ma_lang_ok", "1"); } catch (e) {} });
+    });
+  }
+
   var dismissed = false;
   try { dismissed = !!localStorage.getItem("ma_lang_ok"); } catch (e) {}
-  var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").slice(0, 2).toLowerCase();
-  if (nav === "sk") nav = "cs";
-  var alt = document.querySelector('link[rel="alternate"][hreflang="' + nav + '"]');
-  if (!dismissed && nav !== page && MSG[nav] && alt) {
+  var want = "";
+  var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+  for (var i = 0; i < list.length; i++) {
+    var c = String(list[i] || "").slice(0, 2).toLowerCase();
+    if (c === "sk") c = "cs";
+    if (MSG[c]) { want = c; break; }
+  }
+  var alt = want && document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+  if (!dismissed && want && want !== page && alt) {
+    var m = MSG[want];
     var bar = document.createElement("div");
     bar.className = "lbar";
-    bar.innerHTML = '<div class="wrap"><a href="' + alt.href + '">' + MSG[nav] + ' →</a><button type="button" aria-label="Close">×</button></div>';
+    bar.setAttribute("lang", want);
+    bar.innerHTML = '<div class="wrap"><span class="lmsg">' + flag(want) + '<span class="ltxt">' + m[0] + '</span></span>' +
+      '<a class="lgo" href="' + alt.href + '">' + m[1] + ' →</a>' +
+      '<button type="button" aria-label="' + m[2] + '">×</button></div>';
     document.body.insertBefore(bar, document.body.firstChild);
     bar.querySelector("button").onclick = function () {
       bar.remove();

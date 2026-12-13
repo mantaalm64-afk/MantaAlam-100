@@ -72,7 +72,7 @@ section{padding:72px 0}
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hdr{display:flex;align-items:center;gap:16px;height:64px}
-.logo img{height:44px;width:auto}
+.logo img{height:44px;width:auto}@media(max-width:400px){.logo img{height:38px}}
 .hnav{display:none;gap:22px;margin-left:auto}
 .hnav a{text-decoration:none;color:var(--muted);font-size:.95rem}
 .hnav a:hover{color:var(--ink)}
@@ -329,7 +329,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
 
 <header>
   <div class="wrap hdr">
-    <a class="logo" href="#top" aria-label="MantaAlam"><img src="logo.png" alt="MantaAlam" width="59" height="44"></a>
+    <a class="logo" href="#top" aria-label="MantaAlam"><img src="logo-header.webp" alt="MantaAlam" width="99" height="44"></a>
     <nav class="hnav" aria-label="Основное меню">
       <a href="#day">Снорклинг</a>
       <a href="#trips">Экскурсии</a>
