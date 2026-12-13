@@ -68,7 +68,7 @@ section{padding:72px 0}
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hdr{display:flex;align-items:center;gap:16px;height:64px}
-.logo img{height:30px;width:auto;max-width:100%}@media(min-width:980px){.logo img{height:38px}}
+.logo{display:flex;align-items:center;flex:none}.logo img{display:block;height:34px;width:auto;max-width:100%;object-fit:contain}@media(min-width:980px){.logo img{height:40px}}
 .hnav{display:none;gap:22px;margin-left:auto}
 .hnav a{text-decoration:none;color:var(--muted);font-size:.95rem}
 .hnav a:hover{color:var(--ink)}
@@ -322,7 +322,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
 </svg>
 <header>
   <div class="wrap hdr">
-    <a class="logo" href="de.html" aria-label="MantaAlam"><img src="logo-header.webp" alt="MantaAlam" width="67" height="30"></a>
+    <a class="logo" href="de.html" aria-label="MantaAlam"><img src="logo-header-2.webp" alt="MantaAlam" width="73" height="34"></a>
     <select class="lang" id="lang" aria-label="Sprache"><option value="hurghada-city-tour-from-marsa-alam.html">English</option><option value="hurghada-stadtrundfahrt-ab-marsa-alam.html" selected>Deutsch</option><option value="tour-hurghada-da-marsa-alam.html">Italiano</option><option value="zwiedzanie-hurghady-z-marsa-alam.html">Polski</option><option value="prohlidka-hurghady-z-marsa-alam.html">Čeština</option></select>
     <a class="btn btn-book" href="de.html#book-hurghada">Buchen</a>
     <a class="btn btn-wa" href="https://wa.me/201141488101?text=Hallo%20Meko%21%20%5BWEB%5D%20Ich%20interessiere%20mich%20f%C3%BCr%3A%20Stadttour%20Hurghada." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>

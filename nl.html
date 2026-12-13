@@ -72,7 +72,7 @@ section{padding:72px 0}
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hdr{display:flex;align-items:center;gap:16px;height:64px}
-.logo img{height:30px;width:auto;max-width:100%}@media(min-width:980px){.logo img{height:38px}}
+.logo{display:flex;align-items:center;flex:none}.logo img{display:block;height:34px;width:auto;max-width:100%;object-fit:contain}@media(min-width:980px){.logo img{height:40px}}
 .hnav{display:none;gap:22px;margin-left:auto}
 .hnav a{text-decoration:none;color:var(--muted);font-size:.95rem}
 .hnav a:hover{color:var(--ink)}
@@ -329,7 +329,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
 
 <header>
   <div class="wrap hdr">
-    <a class="logo" href="#top" aria-label="MantaAlam"><img src="logo-header.webp" alt="MantaAlam" width="67" height="30"></a>
+    <a class="logo" href="#top" aria-label="MantaAlam"><img src="logo-header-2.webp" alt="MantaAlam" width="73" height="34"></a>
     <nav class="hnav" aria-label="Hoofdmenu">
       <a href="#day">Snorkeldag</a>
       <a href="#trips">Dagtrips</a>

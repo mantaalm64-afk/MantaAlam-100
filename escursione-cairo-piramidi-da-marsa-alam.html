@@ -70,7 +70,7 @@ section{padding:72px 0}
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hdr{display:flex;align-items:center;gap:16px;height:64px}
-.logo img{height:30px;width:auto;max-width:100%}@media(min-width:980px){.logo img{height:38px}}
+.logo{display:flex;align-items:center;flex:none}.logo img{display:block;height:34px;width:auto;max-width:100%;object-fit:contain}@media(min-width:980px){.logo img{height:40px}}
 .hnav{display:none;gap:22px;margin-left:auto}
 .hnav a{text-decoration:none;color:var(--muted);font-size:.95rem}
 .hnav a:hover{color:var(--ink)}
@@ -324,7 +324,7 @@ a.tc-prog{text-decoration:none;display:inline-block}.tc-b h3 a{color:inherit;tex
 </svg>
 <header>
   <div class="wrap hdr">
-    <a class="logo" href="it.html" aria-label="MantaAlam"><img src="logo-header.webp" alt="MantaAlam" width="67" height="30"></a>
+    <a class="logo" href="it.html" aria-label="MantaAlam"><img src="logo-header-2.webp" alt="MantaAlam" width="73" height="34"></a>
     <select class="lang" id="lang" aria-label="Lingua"><option value="cairo-pyramids-day-trip-from-marsa-alam.html">English</option><option value="kairo-pyramiden-ausflug-ab-marsa-alam.html">Deutsch</option><option value="escursione-cairo-piramidi-da-marsa-alam.html" selected>Italiano</option><option value="wycieczka-kair-piramidy-z-marsa-alam.html">Polski</option><option value="vylet-kahira-pyramidy-z-marsa-alam.html">Čeština</option><option value="excursion-caire-pyramides-depuis-marsa-alam.html">Français</option><option value="dagtrip-cairo-piramides-vanuit-marsa-alam.html">Nederlands</option></select>
     <a class="btn btn-book" href="it.html#book-cairo">Prenota</a>
     <a class="btn btn-wa" href="https://wa.me/201141488101?text=Ciao%20Meko%21%20%5BWEB%5D%20Mi%20interessa%3A%20Il%20Cairo%20e%20le%20Piramidi." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
