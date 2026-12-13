@@ -4,8 +4,8 @@
    curve until it leaves the screen, then comes back later on a new path. The reindeer
    gallop, and Santa says "Ho ho ho! Merry Christmas from MantaAlam!" (santa-voice.mp3).
    Browsers only allow sound after the guest has touched the page once, so Santa speaks
-   right on that first touch (flying in if he isn't already) and by himself after that;
-   the 🔊 button mutes it.
+   right on that first tap or click anywhere on the page (flying in if he isn't already),
+   with no need to find the speaker button, and by himself after that; the 🔊 button mutes it.
    Nothing here blocks clicks; it pauses when the tab is hidden and stays still
    for people who prefer reduced motion. Force it on for testing with ?xmas=1 */
 (function () {
@@ -162,7 +162,8 @@
   var unlocking = false;
   function onGesture() {
     if (!voice || unlocked || unlocking || muted) return;
-    if (spoke) { unlocked = true; return; }   // the voice is already playing from this tap
+    if (spoke && !voice.paused) { unlocked = true; return; }   // the voice is already playing from this tap
+    spoke = false;   // a try made before any tap may still be waiting to be refused: try again inside this tap
     if (running && !spoke && voiceDue()) {
       // the guest's first touch: Santa answers straight away (a real, unmuted play inside the tap
       // is what unlocks sound on every browser, iPhone included)
@@ -178,7 +179,7 @@
       if (pr && pr.then) pr.then(done, function () { voice.muted = false; unlocking = false; }); else done();
     } catch (e) { unlocking = false; }
   }
-  ["pointerup", "touchend", "click", "keydown"].forEach(function (ev) { doc.addEventListener(ev, onGesture, { capture: true, passive: true }); });
+  ["mousedown", "pointerup", "touchend", "click", "keydown"].forEach(function (ev) { doc.addEventListener(ev, onGesture, { capture: true, passive: true }); });
 
   /* ---------- Santa (real sleigh photo, cut out) ---------- */
   var santa = null, rd = null, bub = null, ready = false;

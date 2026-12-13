@@ -173,7 +173,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
 
 // Christmas effects (snow, Santa, balloons, lights), loaded after the page is ready
 (function () {
-  function go() { var s = document.createElement("script"); s.src = "xmas.js?v=8"; document.head.appendChild(s); }
+  function go() { var s = document.createElement("script"); s.src = "xmas.js?v=9"; document.head.appendChild(s); }
   if (document.readyState === "complete") setTimeout(go, 300);
   else window.addEventListener("load", function () { setTimeout(go, 300); });
 })();
