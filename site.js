@@ -18,7 +18,8 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
     var GTXT = { en: "See on Google", de: "Auf Google ansehen", it: "Vedi su Google",
                  pl: "Zobacz w Google", cs: "Zobrazit na Google",
                  fr: "Voir sur Google", nl: "Bekijk op Google",
-                 ru: "Смотреть в Google", uk: "Переглянути в Google" };
+                 ru: "Смотреть в Google", uk: "Переглянути в Google",
+                 ro: "Vezi pe Google" };
     var gl = document.createElement("a");
     gl.className = "fb-link";
     gl.href = GOOGLE_REVIEW_URL;
@@ -43,6 +44,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
     fr: '<rect width="20" height="14" fill="#EF4135"/><rect width="13.33" height="14" fill="#fff"/><rect width="6.67" height="14" fill="#0055A4"/>',
     nl: '<rect width="20" height="14" fill="#21468B"/><rect width="20" height="9.33" fill="#fff"/><rect width="20" height="4.67" fill="#AE1C28"/>',
     ru: '<rect width="20" height="14" fill="#D52B1E"/><rect width="20" height="9.33" fill="#0039A6"/><rect width="20" height="4.67" fill="#fff"/>',
+    ro: '<rect width="20" height="14" fill="#002B7F"/><rect x="6.67" width="13.33" height="14" fill="#FCD116"/><rect x="13.33" width="6.67" height="14" fill="#CE1126"/>',
     uk: '<rect width="20" height="14" fill="#FFD700"/><rect width="20" height="7" fill="#0057B7"/>',
     pl: '<rect width="20" height="14" fill="#DC143C"/><rect width="20" height="7" fill="#fff"/>',
     cs: '<rect width="20" height="14" fill="#D7141A"/><rect width="20" height="7" fill="#fff"/><path d="M0 0l10 7-10 7z" fill="#11457E"/>'
@@ -57,12 +59,13 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
     fr: ["Cette page existe aussi en français", "Lire en français", "Fermer"],
     nl: ["Deze pagina is er ook in het Nederlands", "Lees in het Nederlands", "Sluiten"],
     ru: ["Эта страница есть и на русском", "Читать на русском", "Закрыть"],
+    ro: ["Pagina aceasta există și în română", "Citește în română", "Închide"],
     uk: ["Ця сторінка є й українською", "Читати українською", "Закрити"]
   };
   var WORD = { en: "languages", de: "Sprachen", it: "lingue", pl: "języków", cs: "jazyků",
-               fr: "langues", nl: "talen", ru: "языков", uk: "мов" };
+               fr: "langues", nl: "talen", ru: "языков", uk: "мов", ro: "limbi" };
   var CODE = { "English": "en", "Deutsch": "de", "Italiano": "it", "Polski": "pl", "Čeština": "cs",
-               "Français": "fr", "Nederlands": "nl", "Русский": "ru", "Українська": "uk" };
+               "Français": "fr", "Nederlands": "nl", "Русский": "ru", "Українська": "uk", "Română": "ro" };
 
   var lcss = document.createElement("style");
   lcss.textContent =
@@ -167,7 +170,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
 (function () {
   if (document.querySelector(".legal")) return;
   var s = document.createElement("script");
-  s.src = "deals.js?v=3"; s.defer = true;
+  s.src = "deals.js?v=4"; s.defer = true;
   document.head.appendChild(s);
 })();
 
