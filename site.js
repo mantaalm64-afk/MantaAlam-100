@@ -3,6 +3,8 @@
 var GOOGLE_REVIEW_URL = "https://maps.app.goo.gl/S1Ef3LDHTmreBn1dA";
 // Show a "See on Google" link next to "See on Facebook" (set to false to hide it)
 var SHOW_GOOGLE_LINK = true;
+// Tripadvisor listing, shown as "See on Tripadvisor" after the Google link (empty to hide it)
+var TRIPADVISOR_URL = "https://www.tripadvisor.com/Attraction_Review-g311425-d34848106-Reviews-MantaAlam-Marsa_Alam_Red_Sea_and_Sinai.html";
 
 // Anti-clickjacking: refuse to run inside another site's frame
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = "none"; } }
@@ -27,6 +29,23 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
     gl.textContent = GTXT[document.documentElement.lang] || GTXT.en;
     fb.style.marginRight = "18px";
     fb.parentNode.insertBefore(gl, fb.nextSibling);
+  }
+
+  // "See on Tripadvisor" link, in the page's language, after the Google link
+  if (fb && TRIPADVISOR_URL) {
+    var TTXT = { en: "See on Tripadvisor", de: "Auf Tripadvisor ansehen", it: "Vedi su Tripadvisor",
+                 pl: "Zobacz na Tripadvisor", cs: "Zobrazit na Tripadvisoru",
+                 fr: "Voir sur Tripadvisor", nl: "Bekijk op Tripadvisor",
+                 ru: "Смотреть на Tripadvisor", uk: "Переглянути на Tripadvisor",
+                 ro: "Vezi pe Tripadvisor" };
+    var ta = document.createElement("a");
+    ta.className = "fb-link";
+    ta.href = TRIPADVISOR_URL;
+    ta.target = "_blank"; ta.rel = "noopener";
+    ta.textContent = TTXT[document.documentElement.lang] || TTXT.en;
+    var prev = (gl && gl.parentNode) ? gl : fb;
+    prev.style.marginRight = "18px";
+    prev.parentNode.insertBefore(ta, prev.nextSibling);
   }
 
   // Language dropdown navigates to the page in that language
