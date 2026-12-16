@@ -145,9 +145,7 @@
 
   /* ---------- Santa's voice ---------- */
   var voice = null, unlocked = false, spoke = false;
-  function voiceDue() {   // at most once every 75 s, also across pages
-    try { return Date.now() - (+sessionStorage.getItem(VKEY) || 0) > 75000; } catch (e) { return true; }
-  }
+  function voiceDue() { return true; }   // Santa talks on every flight
   function playVoice() {
     if (!voice || muted || spoke || !voiceDue()) return;
     try {
@@ -270,7 +268,7 @@
     }
     // Santa talks once he is well inside the screen
     var o2 = offset(HEAD[0], HEAD[1], w, h), hx = S.x + o2[0], hy = S.y + o2[1], top0 = hdrBottom();
-    if (!S.talked && tt > .12 && hx > 40 && hx < W - 40 && hy > top0 + 60 && hy < H - 120) {
+    if (!S.talked && ((tt > .12 && hx > 40 && hx < W - 40 && hy > top0 + 60 && hy < H - 120) || tt > .45)) {
       S.talked = true; S.talk = t; S.below = false; bub.classList.add("on"); playVoice();
     }
     if (S.talk) {
@@ -327,7 +325,7 @@
     }
     cx.globalAlpha = 1;
     // balloons
-    if (t > bNext && balloons.length < (small ? 3 : 5)) {
+    if (false) {   // balloons switched off: snow only
       var b = balloonEl(Math.floor(Math.random() * COLS.length));
       b.x = Math.random() * (W - b.w); b.y = H + 20; b.v = rnd(.5, .9); b.ph = Math.random() * 6.28;
       body.appendChild(b.el); balloons.push(b); bNext = t + rnd(4000, 8500);
