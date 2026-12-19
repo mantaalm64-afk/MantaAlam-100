@@ -2524,4 +2524,8 @@
     <xhtml:link rel="alternate" hreflang="pl" href="https://mantaalam.com/atrakcje-marsa-alam-co-zobaczyc.html"/>
     <image:image><image:loc>https://mantaalam.com/green-sea-turtle-marsa-alam.jpg</image:loc></image:image>
   </url>
+  <url><loc>https://mantaalam.com/snorkeling-with-kids-marsa-alam.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mantaalam.com/snorkeling-with-kids-marsa-alam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mantaalam.com/snorkeling-with-kids-marsa-alam.html"/>
+  </url>
 </urlset>
