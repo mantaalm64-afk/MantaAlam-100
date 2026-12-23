@@ -245,6 +245,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
   document.addEventListener("click", function (e) {
     if (!e.target || !e.target.closest) return;
     if (e.target.closest(".bk-again, #tbSend")) { conv("booking"); return; }
-    if (e.target.closest('a[href*="wa.me/"]')) conv("booking_whatsapp");
+    var w = e.target.closest('a[href*="wa.me/"]');
+    if (w) conv(w.closest(".hero") ? "booking_whatsapp_hero" : w.closest(".cta-top") ? "booking_whatsapp_guide" : "booking_whatsapp");
   }, true);
 })();
