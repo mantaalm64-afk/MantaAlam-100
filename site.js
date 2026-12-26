@@ -189,7 +189,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
 (function () {
   if (document.querySelector(".legal")) return;
   var s = document.createElement("script");
-  s.src = "deals.js?v=4"; s.defer = true;
+  s.src = "deals.js?v=5"; s.defer = true;
   document.head.appendChild(s);
 })();
 

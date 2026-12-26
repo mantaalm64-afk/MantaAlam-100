@@ -3,7 +3,7 @@
 # Example:             2026-12-10   snorkel   10   4
 #
 # trip names: snorkel  luxor  luxor-private  cairo-plane  cairo-road
-#             aswan  hurghada  quseir  luli  fishing
+#             aswan  hurghada  quseir  luli  fishing  dolphin
 #
 # A deal disappears by itself after its date.
 # No deals = the button is hidden.
