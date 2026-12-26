@@ -22,6 +22,7 @@ Full reference (all prices, 115 hotel transfer prices, full FAQ): https://mantaa
 
 ## Trips and prices (per person)
 - Snorkel day with turtles (Marsa Igla, Sharm El Luli, Marsa Tondoba): €65. Shore snorkeling from the beach, no boat. Includes hotel pickup (Port Ghalib and nearby resorts), mask, fins, life vest, guide in the water, lunch and park fees, and underwater photos on WhatsApp the next day. Children under 5 free, 5–11 half price. Suitable for beginners and non-confident swimmers (life vest). Turtles are seen on most days; dugongs only with luck.
+- Dolphin trip by speedboat: €75. Morning trip, about 06:30 to 11:00, two snorkeling stops (a coral reef and a dolphin spot). Maximum 10 guests, runs from 4. Includes private hotel transfer, mask, snorkel and fins, life jacket, guide in the water, park and marina fees, soft drinks and snacks. Dolphins are wild and not guaranteed.
 - Luxor day trip (Valley of the Kings, Hatshepsut Temple, Karnak, Colossi of Memnon): €110 group (6–9 people, max 9), €160 private (minimum 2 people)
 - Cairo & Pyramids day trip (Pyramids of Giza, Sphinx, Grand Egyptian Museum): €280 by plane from Hurghada, €160 by road
 - Aswan day trip (Philae Temple, High Dam, Nile): €120
@@ -30,7 +31,7 @@ Full reference (all prices, 115 hotel transfer prices, full FAQ): https://mantaa
 - Sharm El Luli & Qulaan mangroves & Wadi El Gemal by 4x4: €65
 - Fishing trip by boat: €90
 - Airport transfers at a fixed price per car: Marsa Alam airport (RMF) to The Three Corners Sea Beach / Port Ghalib-area resorts €12 by car (up to 3), €18 by SUV (4) or €24 by minivan (5–8), Abu Dabbab €24, Marsa Alam town €25, El Quseir €29; Hurghada airport (HRG) to Port Ghalib-area resorts €62 by car, €124 by minivan
-- Group trips run with at least 6 participants; otherwise private on request.
+- Group trips run with at least 6 participants (dolphin trip: 4); otherwise private on request.
 
 ## Main pages
 - [Home: snorkeling with turtles in Marsa Alam](https://mantaalam.com/): overview, prices, FAQ, booking
@@ -43,6 +44,7 @@ Full reference (all prices, 115 hotel transfer prices, full FAQ): https://mantaa
 - [Hurghada city tour](https://mantaalam.com/hurghada-city-tour-from-marsa-alam.html)
 - [El Quseir tour](https://mantaalam.com/el-quseir-tour-from-marsa-alam.html)
 - [Sharm El Luli & Qulaan trip](https://mantaalam.com/sharm-el-luli-qulaan-trip-marsa-alam.html)
+- [Dolphin trip by speedboat](https://mantaalam.com/dolphin-trip-marsa-alam.html)
 - [Fishing trip](https://mantaalam.com/fishing-trip-marsa-alam.html)
 - [Airport transfer & taxi](https://mantaalam.com/marsa-alam-airport-transfer-taxi.html)
 - [Port Ghalib excursions](https://mantaalam.com/port-ghalib-excursions.html)
