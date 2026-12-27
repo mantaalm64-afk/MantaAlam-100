@@ -1,0 +1,27 @@
+# After each publish, tells Bing, Seznam, Yandex and other IndexNow engines which pages changed.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ["**.html"]
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Send changed pages
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          KEY=7dacc0e996daefa2341105afae0eb9ff
+          sleep 150
+          git diff --name-only --diff-filter=AMD "$BEFORE" HEAD -- '*.html' \
+            | grep -v -e '^404' -e '^google' \
+            | sed -e 's#^index\.html$##' -e 's#^#https://mantaalam.com/#' > urls.txt || true
+          [ -s urls.txt ] || exit 0
+          jq -Rn --arg k "$KEY" '{host:"mantaalam.com",key:$k,keyLocation:("https://mantaalam.com/"+$k+".txt"),urlList:[inputs]}' urls.txt > body.json
+          curl -sS --fail-with-body -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @body.json https://api.indexnow.org/indexnow

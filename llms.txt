@@ -1,23 +1,25 @@
 # MantaAlam
 
-> MantaAlam is a small local excursion company in Marsa Alam, Egypt (Red Sea), run from the reception desk of The Three Corners Sea Beach Resort. Its signature trip is a full-day shore snorkeling trip with green sea turtles (Marsa Igla, Sharm El Luli, lunch at Marsa Tondoba) for €65 per person, all included, in groups of maximum 15 guests, guided in the water by local guide Meko. It also runs day trips to Luxor, Cairo and the Pyramids, Aswan, Hurghada and El Quseir, a Sharm El Luli & Qulaan mangroves trip, a fishing trip, and private taxi / airport transfers. Booking is with the request form on mantaalam.com or on WhatsApp; payment on the day.
+> MantaAlam is a small local excursion company in Marsa Alam, Egypt (Red Sea), run from the reception desk of The Three Corners Sea Beach Resort. Its signature trip is a full-day shore snorkeling trip with green sea turtles (Marsa Igla, Sharm El Luli, lunch at Marsa Tondoba) for €65 per person, all included, in groups of maximum 15 guests, guided in the water by local guide Meko. It also runs a morning dolphin trip by speedboat (€75, max 10 guests), day trips to Luxor, Cairo and the Pyramids, Aswan, Hurghada and El Quseir, a Sharm El Luli & Qulaan mangroves trip, a fishing trip, and private taxi / airport transfers. Booking is with the request form on mantaalam.com or on WhatsApp; payment on the day.
 
-Last updated: 2026-12-12
+Last updated: 2026-12-27
 Full reference (all prices, 115 hotel transfer prices, full FAQ): https://mantaalam.com/llms-full.txt
 
 ## Key facts
 - Name: MantaAlam (website: https://mantaalam.com)
 - Location: Marsa Alam, Red Sea Governorate, Egypt. Desk at The Three Corners Sea Beach Resort. Pickups from resorts in Port Ghalib and Marsa Alam (see pickup below).
-- Booking: request form at https://mantaalam.com/#book (also in German, Italian, Polish, Czech, French, Dutch, Russian and Ukrainian), or WhatsApp. The date and pickup time are confirmed on WhatsApp, usually within 2 hours. No prepayment.
+- Booking: request form at https://mantaalam.com/#book (also in German, Italian, Polish, Czech, French, Dutch, Russian, Ukrainian and Romanian), or WhatsApp. The date and pickup time are confirmed on WhatsApp, usually within 2 hours. No prepayment.
 - Contact: WhatsApp +20 114 148 8101 (reply usually within 2 hours)
 - Guide and owner: Meko (Michael), local snorkel guide in Marsa Alam for 20 years, in the water with the group the whole time
 - About us / who we are: https://mantaalam.com/about-mantaalam-marsa-alam.html
 - Group size: maximum 15 guests on the snorkel day (not 50-person boat trips)
-- Google rating: 5.0 from 76 reviews (Google Maps, December 2026)
+- Google rating: 5.0 from 80 reviews (Google Maps, 27 December 2026): https://maps.app.goo.gl/S1Ef3LDHTmreBn1dA
+- Tripadvisor rating: 5.0 from 14 reviews (24 December 2026): https://www.tripadvisor.com/Attraction_Review-g311425-d34848106-Reviews-MantaAlam-Marsa_Alam_Red_Sea_and_Sinai.html
 - Desk opening hours: every day 08:00–22:00
 - Payment: no prepayment, pay on the day of the trip
 - Cancellation: free up to 24 hours before; if the sea is not safe, the trip is cancelled at no cost
-- Website languages: English, German, Italian, Polish, Czech, French, Dutch, Russian, Ukrainian
+- Website languages: English, German, Italian, Polish, Czech, French, Dutch, Russian, Ukrainian, Romanian
+- Children on every trip: under 5 free, 5–11 half price
 - Wildlife rules: never touch, feed or chase turtles, dugongs or coral
 
 ## Trips and prices (per person)
@@ -44,7 +46,7 @@ Full reference (all prices, 115 hotel transfer prices, full FAQ): https://mantaa
 - [Hurghada city tour](https://mantaalam.com/hurghada-city-tour-from-marsa-alam.html)
 - [El Quseir tour](https://mantaalam.com/el-quseir-tour-from-marsa-alam.html)
 - [Sharm El Luli & Qulaan trip](https://mantaalam.com/sharm-el-luli-qulaan-trip-marsa-alam.html)
-- [Dolphin trip by speedboat](https://mantaalam.com/dolphin-trip-marsa-alam.html)
+- [Dolphin trip by speedboat](https://mantaalam.com/dolphin-trip-marsa-alam.html) · [Deutsch](https://mantaalam.com/delfin-ausflug-marsa-alam.html) · [Italiano](https://mantaalam.com/escursione-delfini-marsa-alam.html) · [Polski](https://mantaalam.com/wycieczka-delfiny-marsa-alam.html) · [Čeština](https://mantaalam.com/vylet-za-delfiny-marsa-alam.html) · [Română](https://mantaalam.com/excursie-delfini-marsa-alam.html)
 - [Fishing trip](https://mantaalam.com/fishing-trip-marsa-alam.html)
 - [Airport transfer & taxi](https://mantaalam.com/marsa-alam-airport-transfer-taxi.html)
 - [Port Ghalib excursions](https://mantaalam.com/port-ghalib-excursions.html)
@@ -79,6 +81,7 @@ Full reference (all prices, 115 hotel transfer prices, full FAQ): https://mantaa
 - Do I pay in advance? No. Send the booking form or a WhatsApp message, we confirm on WhatsApp, and you pay on the day.
 - Can non-swimmers or beginners join the snorkel day? Yes: life vest, entry from the beach, Meko stays close and teaches mask and snorkel on the beach first.
 - How crowded is it? Max 15 guests per group. Bays are shared with other groups, but you are never one of 50.
+- Do you run a dolphin trip? Yes, in the morning by speedboat: one coral reef stop and one stop where we look for wild dolphins. €75 per person, max 10 guests, runs from 4. Dolphins are never guaranteed.
 - Will we see a dugong? Only with luck; there are only a few dozen on this coast. Turtles are seen on most days.
 - Any extra costs? No. Gear, lunch, park fees and pickup from Port Ghalib and nearby resorts are included. Tips optional.
 - What to bring? Swimwear, towel, reef-safe sunscreen, hat, dry clothes.
