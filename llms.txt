@@ -2,7 +2,7 @@
 
 > MantaAlam is a small local excursion company in Marsa Alam, Egypt (Red Sea), run from the reception desk of The Three Corners Sea Beach Resort. Its signature trip is a full-day shore snorkeling trip with green sea turtles (Marsa Igla, Sharm El Luli, lunch at Marsa Tondoba) for €65 per person, all included, in groups of maximum 15 guests, guided in the water by local guide Meko. It also runs a morning dolphin trip by speedboat (€75, max 10 guests), day trips to Luxor, Cairo and the Pyramids, Aswan, Hurghada and El Quseir, a Sharm El Luli & Qulaan mangroves trip, a fishing trip, and private taxi / airport transfers. Booking is with the request form on mantaalam.com or on WhatsApp; payment on the day.
 
-Last updated: 2026-12-27
+Last updated: 2026-12-29
 Full reference (all prices, 115 hotel transfer prices, full FAQ): https://mantaalam.com/llms-full.txt
 
 ## Key facts
@@ -30,7 +30,7 @@ Full reference (all prices, 115 hotel transfer prices, full FAQ): https://mantaa
 - Aswan day trip (Philae Temple, High Dam, Nile): €120
 - Hurghada city tour: €65
 - El Quseir old town walk: €15
-- Sharm El Luli & Qulaan mangroves & Wadi El Gemal by 4x4: €65
+- Sharm El Luli & Qulaan mangroves & Wadi El Gemal by 4x4: €95 (group from 6 people)
 - Fishing trip by boat: €90
 - Airport transfers at a fixed price per car: Marsa Alam airport (RMF) to The Three Corners Sea Beach / Port Ghalib-area resorts €12 by car (up to 3), €18 by SUV (4) or €24 by minivan (5–8), Abu Dabbab €24, Marsa Alam town €25, El Quseir €29; Hurghada airport (HRG) to Port Ghalib-area resorts €62 by car, €124 by minivan
 - Group trips run with at least 6 participants (dolphin trip: 4); otherwise private on request.
