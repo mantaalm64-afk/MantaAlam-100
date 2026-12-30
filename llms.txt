@@ -2,7 +2,7 @@
 
 > MantaAlam is a small local excursion company in Marsa Alam, Egypt (Red Sea), run from the reception desk of The Three Corners Sea Beach Resort. Its signature trip is a full-day shore snorkeling trip with green sea turtles (Marsa Igla, Sharm El Luli, lunch at Marsa Tondoba) for €65 per person, all included, in groups of maximum 15 guests, guided in the water by local guide Meko. It also runs a morning dolphin trip by speedboat (€75, max 10 guests), day trips to Luxor, Cairo and the Pyramids, Aswan, Hurghada and El Quseir, a Sharm El Luli & Qulaan mangroves trip, a fishing trip, and private taxi / airport transfers. Booking is with the request form on mantaalam.com or on WhatsApp; payment on the day.
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 Full reference (all prices, 115 hotel transfer prices, full FAQ): https://mantaalam.com/llms-full.txt
 
 ## Key facts
@@ -25,7 +25,7 @@ Full reference (all prices, 115 hotel transfer prices, full FAQ): https://mantaa
 ## Trips and prices (per person)
 - Snorkel day with turtles (Marsa Igla, Sharm El Luli, Marsa Tondoba): €65. Shore snorkeling from the beach, no boat. Includes hotel pickup (Port Ghalib and nearby resorts), mask, fins, life vest, guide in the water, lunch and park fees. Children under 5 free, 5–11 half price. Suitable for beginners and non-confident swimmers (life vest). Turtles are seen on most days; dugongs only with luck.
 - Dolphin trip by speedboat: €75. Morning trip, about 06:30 to 11:00, two snorkeling stops (a coral reef and a dolphin spot). Maximum 10 guests, runs from 4. Includes private hotel transfer, mask, snorkel and fins, life jacket, guide in the water, park and marina fees, soft drinks and snacks. Dolphins are wild and not guaranteed.
-- Luxor day trip (Valley of the Kings, Hatshepsut Temple, Karnak, Colossi of Memnon): €110 group (6–9 people, max 9), €160 private (minimum 2 people)
+- Luxor day trip (Valley of the Kings, Hatshepsut Temple, Karnak, Colossi of Memnon): €110 group (6–9 people, max 9), private per person: €160 from 2 people, €140 from 4, €130 from 6, €110 from 8
 - Cairo & Pyramids day trip (Pyramids of Giza, Sphinx, Grand Egyptian Museum): €280 by plane from Hurghada, €160 by road
 - Aswan day trip (Philae Temple, High Dam, Nile): €120
 - Hurghada city tour: €65
