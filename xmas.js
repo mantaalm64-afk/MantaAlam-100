@@ -126,7 +126,7 @@
         ac = new A(); var sr = ac.sampleRate, i, d;
         out = ac.createGain(); out.gain.value = .55;
         var cp = ac.createDynamicsCompressor(); out.connect(cp); cp.connect(ac.destination);
-        fetch("new-year-voice.mp3?v=1").then(function (r) { return r.arrayBuffer(); })
+        fetch("new-year-voice.mp3?v=2").then(function (r) { return r.arrayBuffer(); })
           .then(function (b) { ac.decodeAudioData(b, function (v) { voice = v; if (hideAt) say(); }, function () {}); }).catch(function () {});
         noise = ac.createBuffer(1, sr * 2, sr); d = noise.getChannelData(0);
         for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -184,7 +184,7 @@
       var a = i / n * 6.283 + rnd(-.05, .05), v = ring ? sp : sp * (.3 + .7 * Math.sqrt(Math.random()));
       parts.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, k: rnd(.011, .018), c: i % 3 ? r.c : c2 });
     }
-    if (msg && due) { due = false; msg.classList.add("on"); hideAt = last + 6000; say(); }
+    if (msg && due) { due = false; msg.classList.add("on"); hideAt = last + 8300; say(); }
   }
   function fireworks(t, dt) {
     if (t > nextShow) { left = small ? 8 : 11; due = true; nextRocket = t; nextShow = t + 45000; }   // a short show, then a quiet break to read
