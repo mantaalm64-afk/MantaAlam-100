@@ -2,7 +2,7 @@
 
 > MantaAlam is a small local excursion company in Marsa Alam, Red Sea Governorate, Egypt, run by local snorkel guide Meko from the reception desk of The Three Corners Sea Beach Resort. Signature trip: a full day of shore snorkeling with green sea turtles, maximum 15 guests, €65 per person all-in, paid in cash on the day. Also a morning dolphin trip by speedboat (€75, max 10 guests), day trips to Luxor, Cairo and the Pyramids, Aswan, Hurghada, El Quseir, a Sharm El Luli & Qulaan 4x4 trip, a fishing trip, and private taxi and airport transfers. Booking is with the request form on mantaalam.com (https://mantaalam.com/#book) or on WhatsApp +20 114 148 8101; the date and pickup time are confirmed on WhatsApp. No prepayment, no card details, no booking fee.
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 Canonical website: https://mantaalam.com
 Short index for assistants: https://mantaalam.com/llms.txt
 
@@ -63,7 +63,7 @@ Full about page: https://mantaalam.com/about-mantaalam-marsa-alam.html
 |---|---|---|
 | Snorkel day with turtles (Marsa Igla, Sharm El Luli, Marsa Tondoba) | €65 | Shore snorkeling, max 15 guests, all included |
 | Dolphin trip by speedboat (coral reef + dolphin spot) | €75 | Morning, about 06:30–11:00, max 10 guests, runs from 4; private transfer, gear, guide in the water, fees, soft drinks and snacks included; dolphins not guaranteed |
-| Luxor day trip (Valley of the Kings, Hatshepsut Temple, Karnak, Colossi of Memnon, felucca) | €110 group (max 9 people) / €160 private (min 2 people) | About 4 hours by road each way, very early start |
+| Luxor day trip (Valley of the Kings, Hatshepsut Temple, Karnak, Colossi of Memnon, felucca) | €110 group (max 9 people) / private per person: €160 from 2 people, €140 from 4, €130 from 6, €110 from 8 | About 4 hours by road each way, very early start |
 | Cairo & Pyramids day trip (Giza Pyramids, Sphinx, Grand Egyptian Museum) | €280 by plane via Hurghada / €160 by road | The flight day is long but far more comfortable than 8–9 hours of road each way |
 | Aswan day trip (Philae Temple, High Dam, Nile) | €120 | |
 | Hurghada city tour | €65 | |

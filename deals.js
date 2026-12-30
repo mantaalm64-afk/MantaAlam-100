@@ -7,7 +7,7 @@
   if (!window.fetch) return;
 
   var TRIPS = ["snorkel", "luxor", "luxor-private", "cairo-plane", "cairo-road", "aswan", "hurghada", "quseir", "luli", "fishing", "dolphin"];
-  var PRICE = [65, 110, 160, 280, 160, 120, 65, 15, 65, 90, 75];
+  var PRICE = [65, 110, 160, 280, 160, 120, 65, 15, 95, 90, 75];
   var L = {
     en: { tm: "Up to {p}% off {n} trips leaving soon.", t1: "{p}% off 1 trip leaving soon.", see: "See the deals →", loc: "en-GB", btn: "Last-minute deals", t: "Last-minute deals", sub: "Real free seats on the next departures. Price per adult, hotel pickup included.", seats: "{n} seats left", seat: "1 seat left", today: "Today", tom: "Tomorrow", book: "Book on WhatsApp", hi: "Hi Meko! [DEAL]", hotel: "My hotel", ppl: "Adults / kids", close: "Close",
           n: ["Snorkel day (Marsa Igla, Sharm El Luli)", "Luxor – group tour", "Luxor – private tour", "Cairo and the Pyramids (by plane)", "Cairo and the Pyramids (by road)", "Aswan", "Hurghada city tour", "El Quseir", "Sharm El Luli & Qulaan", "Fishing trip", "Dolphin trip by speedboat"] },
